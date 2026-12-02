@@ -1,0 +1,19 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, 0.0, 1.5] pose_err=0.0 goal=None entrance corr=[0.0, 0.0, 0.0] crumbs=0
+t=   60 wall=   72s true=[60.3, -5.7, 3.4] pose_err=0.14 goal=[61.75, -3.75, 6.75] search corr=[0.0, 0.0, 0.0] crumbs=33
+t=  120 wall=  141s true=[100.0, -81.1, 4.7] pose_err=0.51 goal=[100.75, -91.25, 5.25] search corr=[0.0, 0.0, 0.0] crumbs=90
+t=  180 wall=  210s true=[145.7, -165.4, 3.9] pose_err=0.19 goal=[144.75, -174.25, 4.75] search corr=[0.0, 0.0, 0.0] crumbs=146
+t=  240 wall=  284s true=[128.3, -204.8, 21.9] pose_err=0.18 goal=[126.75, -209.75, 23.75] search corr=[0.0, 0.0, 0.0] crumbs=185
+t=  300 wall=  354s true=[125.9, -205.1, 25.0] pose_err=0.29 goal=[126.25, -206.25, 19.75] search corr=[0.0, -0.2, -0.1] crumbs=191
+t=  360 wall=  426s true=[123.8, -205.1, 10.7] pose_err=0.35 goal=[125.25, -206.25, 13.75] search corr=[-0.0, -0.2, 0.1] crumbs=205
+t=  420 wall=  500s true=[130.0, -197.7, 7.3] pose_err=0.32 goal=[133.25, -197.25, 8.25] search corr=[0.1, -0.2, 0.1] crumbs=220
+t=  480 wall=  579s true=[124.5, -199.7, 6.6] pose_err=0.58 goal=[122.75, -197.25, 4.25] search corr=[0.3, -0.6, 0.1] crumbs=211
+t=  540 wall=  656s true=[111.2, -202.4, 5.5] pose_err=0.43 goal=[110.25, -203.25, 5.75] search corr=[0.4, -0.5, 0.1] crumbs=216
+t=  600 wall=  731s true=[132.0, -199.5, 7.4] pose_err=0.52 goal=[118.25, -200.25, 10.25] search corr=[0.3, -0.5, -0.0] crumbs=218
+t=  660 wall=  807s true=[129.2, -201.8, 14.9] pose_err=0.34 goal=[129.25, -196.25, 22.25] search corr=[0.4, -0.5, -0.1] crumbs=200
+t=  720 wall=  885s true=[148.4, -233.3, 22.5] pose_err=0.82 goal=[145.25, -234.75, 21.25] search corr=[-0.0, 0.3, -0.1] crumbs=205
+t=  780 wall=  958s true=[130.2, -146.4, 4.7] pose_err=0.83 goal=[121.56, -122.81, 5.21] home corr=[-0.7, -0.4, -0.0] crumbs=202
+t=  840 wall= 1029s true=[100.4, -19.1, 5.0] pose_err=0.47 goal=[76.0, -2.82, 5.12] home corr=[-3.8, -1.1, -0.1] crumbs=202
+t=  900 wall= 1101s true=[0.3, -0.7, 0.3] pose_err=0.38 goal=[12.24, 0.23, 1.61] land corr=[-4.2, -3.3, -0.3] crumbs=202
+{"success": true, "lap_time_s": 907.2, "rescued_at_s": {"0": 725.2}, "crashed": [], "crash_cause": {}, "collisions": [4], "worst_hit_ms": [1.37], "out_of_course": [], "battery_dead": [], "final_drift_m": [5.52], "time_s": 907.2, "battery_end": 0.152, "battery_min": 0.152}

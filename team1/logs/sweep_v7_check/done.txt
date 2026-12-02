@@ -1,0 +1,2 @@
+te20 seed0 {"success": true, "lap_time_s": 724.0, "rescued_at_s": {"0": 422.7}, "crashed": [], "crash_cause": {}, "collisions": [0], "worst_hit_ms": [0.0], "out_of_course": [], "battery_dead": [], "final_drift_m": [2.8], "time_s": 724.0}
+ALL DONE Fri Nov 27 00:11:50     2026

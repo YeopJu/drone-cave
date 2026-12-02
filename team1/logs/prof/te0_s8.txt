@@ -1,0 +1,28 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+{'success': True, 'lap_time_s': 542.2, 'rescued_at_s': {0: 324.8}, 'collisions': [0], 'worst_hit_ms': [0.0]}
+
+entrance: 5.3s  mean speed 2.29
+   full            4.7s  speed 2.28  lost~  0.4s
+   tube            0.6s  speed 2.39  lost~  0.0s
+
+search: 321.8s  mean speed 1.51
+   full           57.2s  speed 2.38  lost~  2.8s
+   side-cap      195.9s  speed 1.51  lost~ 77.7s
+   tube           25.1s  speed 1.38  lost~ 11.3s
+   fixed-vmax      4.4s  speed 0.60  lost~  3.3s
+   carrot-near     2.3s  speed 0.64  lost~  1.7s
+   vertical       35.3s  speed 0.47  lost~ 28.7s
+   no-fly          1.6s  speed 0.21  lost~  1.5s
+
+home: 192.8s  mean speed 1.80
+   full           71.4s  speed 2.41  lost~  2.5s
+   side-cap      103.8s  speed 1.62  lost~ 36.4s
+   tube            0.1s  speed 2.65  lost~ -0.0s
+   vertical       17.4s  speed 0.38  lost~ 14.7s
+   no-fly          0.1s  speed 0.08  lost~  0.1s
+
+land: 22.3s  mean speed 0.62
+   fixed-vmax     11.7s  speed 0.98  lost~  7.1s
+   carrot-near     1.6s  speed 0.38  lost~  1.4s
+   no-fly          9.0s  speed 0.19  lost~  8.3s

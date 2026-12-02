@@ -1,0 +1,4 @@
+#!/bin/bash
+bash /c/work/run_sweep_dev10.sh /c/work/sweep_v24  0:20 0:0 1:20 1:0 2:20 2:0 3:20 3:0 4:20 4:0 5:20 5:0 6:20 6:0 7:20 7:0 8:20 8:0 9:20 9:0 10:20 10:0 11:20 11:0 12:20 12:0 13:20 13:0 14:20 14:0 15:20 15:0 16:20 16:0 17:20 17:0 18:20 18:0 19:20 19:0 20:20 20:0 21:20 21:0 22:20 22:0 23:20 23:0 24:20 24:0 25:20 25:0 26:20 26:0 27:20 27:0 28:20 28:0 29:20 29:0 30:20 30:0
+bash /c/work/run_sweep_cfg10.sh /c/work/stress_v24  0:0:default:os0-32 1:0:default:os0-32 2:0:default:os0-32 3:0:default:os0-32 4:0:default:os0-32 0:20:default:os0-32 1:20:default:os0-32 2:20:default:os0-32 0:0:hard:lite 1:0:hard:lite 2:0:hard:lite 3:0:hard:lite 6:0:hard:lite 7:0:hard:lite 8:0:hard:lite 9:0:hard:lite 0:20:hard:lite 1:20:hard:lite 4:20:hard:lite 0:30:default:lite 1:30:default:lite 2:30:default:lite 3:30:default:lite 4:30:default:lite 5:30:default:lite 6:30:default:lite 7:30:default:lite 8:30:default:lite 9:30:default:lite
+echo "ALL DONE $(date)" > /c/work/v24_all_done.txt

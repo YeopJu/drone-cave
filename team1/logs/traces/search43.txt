@@ -1,0 +1,148 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+hint [ 139.  -220.9   16.5] survivor [ 150.  -237.3   20. ]
+t= 150.1 true=[130.9, -155.2, 3.2] dxy= 84.3 dz=-16.8 search=None looked=0 goal=[130.8, -155.2, 2.8] giveups=0 bt=False
+t= 155.1 true=[141.7, -154.9, 4.5] dxy= 82.8 dz=-15.5 search=None looked=0 goal=[143.8, -161.2, 4.2] giveups=0 bt=False
+t= 160.1 true=[145.9, -164.4, 4.1] dxy= 73.0 dz=-15.9 search=None looked=0 goal=[143.2, -174.8, 4.8] giveups=0 bt=False
+t= 165.1 true=[148.5, -174.7, 5.6] dxy= 62.6 dz=-14.4 search=None looked=0 goal=[145.8, -179.2, 9.8] giveups=0 bt=False
+t= 170.1 true=[149.3, -180.4, 8.1] dxy= 56.9 dz=-11.9 search=None looked=0 goal=[146.8, -184.2, 6.8] giveups=0 bt=False
+t= 175.1 true=[149.7, -180.6, 9.8] dxy= 56.6 dz=-10.2 search=None looked=0 goal=[147.2, -180.8, 11.2] giveups=0 bt=False
+t= 180.1 true=[151.0, -177.8, 13.1] dxy= 59.5 dz= -6.9 search=None looked=0 goal=[149.8, -179.2, 14.2] giveups=0 bt=False
+t= 185.1 true=[147.8, -177.9, 15.5] dxy= 59.4 dz= -4.5 search=None looked=0 goal=[144.8, -177.8, 16.2] giveups=0 bt=False
+t= 190.1 true=[152.0, -180.0, 17.9] dxy= 57.4 dz= -2.1 search=None looked=0 goal=[146.2, -179.2, 18.2] giveups=0 bt=False
+t= 195.1 true=[146.1, -181.5, 20.6] dxy= 55.9 dz=  0.6 search=None looked=0 goal=[144.8, -187.2, 20.2] giveups=0 bt=False
+t= 200.1 true=[146.5, -192.8, 22.6] dxy= 44.6 dz=  2.6 search=None looked=0 goal=[142.2, -203.2, 22.2] giveups=0 bt=False
+t= 205.1 true=[145.3, -204.0, 23.1] dxy= 33.6 dz=  3.1 search=None looked=0 goal=[143.8, -212.2, 21.8] giveups=0 bt=False
+t= 210.1 true=[147.3, -209.4, 24.0] dxy= 28.0 dz=  4.0 search=True looked=67 goal=[144.8, -212.8, 20.2] giveups=0 bt=False
+t= 215.1 true=[149.0, -215.7, 22.4] dxy= 21.6 dz=  2.4 search=True looked=126 goal=[146.2, -217.8, 19.8] giveups=0 bt=False
+t= 220.1 true=[151.1, -224.5, 23.0] dxy= 12.9 dz=  3.0 search=True looked=211 goal=[148.8, -228.2, 20.2] giveups=0 bt=False
+t= 225.1 true=[149.6, -232.0, 22.8] dxy=  5.3 dz=  2.8 search=True looked=275 goal=[146.8, -233.2, 21.2] giveups=0 bt=False
+t= 230.1 true=[145.7, -238.1, 23.2] dxy=  4.4 dz=  3.2 search=True looked=348 goal=[148.2, -238.2, 22.2] giveups=0 bt=False
+t= 235.1 true=[154.0, -234.1, 22.7] dxy=  5.1 dz=  2.7 search=True looked=401 goal=[153.2, -232.8, 21.8] giveups=0 bt=False
+t= 240.1 true=[153.4, -234.2, 23.2] dxy=  4.6 dz=  3.2 search=True looked=429 goal=[151.2, -216.8, 21.2] giveups=0 bt=False
+t= 245.1 true=[151.0, -222.9, 24.7] dxy= 14.4 dz=  4.7 search=True looked=433 goal=[151.2, -216.8, 21.8] giveups=0 bt=False
+t= 250.1 true=[152.9, -213.4, 22.4] dxy= 24.1 dz=  2.4 search=True looked=474 goal=[150.2, -211.8, 22.2] giveups=0 bt=False
+t= 255.1 true=[154.5, -206.5, 21.8] dxy= 31.1 dz=  1.8 search=True looked=522 goal=[149.2, -202.8, 20.8] giveups=0 bt=False
+t= 260.1 true=[148.2, -201.9, 23.3] dxy= 35.4 dz=  3.3 search=True looked=581 goal=[143.8, -201.8, 22.2] giveups=0 bt=False
+t= 265.1 true=[140.7, -204.0, 22.9] dxy= 34.6 dz=  2.9 search=True looked=651 goal=[134.8, -205.2, 22.2] giveups=0 bt=False
+t= 270.1 true=[132.8, -204.8, 21.2] dxy= 36.7 dz=  1.2 search=True looked=711 goal=[128.8, -204.8, 19.8] giveups=0 bt=False
+t= 275.1 true=[124.0, -204.0, 17.2] dxy= 42.2 dz= -2.8 search=True looked=793 goal=[131.2, -200.2, 6.8] giveups=0 bt=False
+t= 280.1 true=[128.7, -201.7, 14.3] dxy= 41.4 dz= -5.7 search=True looked=802 goal=[131.2, -200.2, 5.2] giveups=0 bt=False
+t= 285.1 true=[131.5, -200.2, 9.5] dxy= 41.5 dz=-10.5 search=True looked=823 goal=[133.2, -199.8, 5.2] giveups=0 bt=False
+t= 290.1 true=[130.2, -200.0, 8.9] dxy= 42.2 dz=-11.1 search=True looked=838 goal=[121.8, -208.2, 14.8] giveups=0 bt=False
+t= 295.1 true=[126.8, -200.8, 11.9] dxy= 43.2 dz= -8.1 search=True looked=849 goal=[121.8, -208.2, 18.2] giveups=0 bt=False
+t= 300.1 true=[124.3, -203.2, 14.9] dxy= 42.7 dz= -5.1 search=True looked=852 goal=[121.8, -208.2, 18.2] giveups=0 bt=False
+t= 305.0 true=[123.9, -203.6, 17.8] dxy= 42.6 dz= -2.2 search=True looked=861 goal=[126.8, -209.2, 19.8] giveups=0 bt=False
+t= 310.0 true=[125.0, -205.4, 20.8] dxy= 40.5 dz=  0.8 search=True looked=868 goal=[126.8, -209.2, 19.8] giveups=0 bt=False
+t= 315.0 true=[127.8, -207.1, 23.2] dxy= 37.4 dz=  3.2 search=True looked=876 goal=[127.2, -209.8, 20.8] giveups=0 bt=False
+t= 320.0 true=[125.7, -208.7, 25.2] dxy= 37.5 dz=  5.2 search=True looked=908 goal=[136.2, -199.8, 21.8] giveups=0 bt=False
+t= 325.0 true=[135.5, -201.4, 23.8] dxy= 38.7 dz=  3.8 search=True looked=911 goal=[136.2, -199.8, 21.8] giveups=0 bt=False
+t= 330.0 true=[145.3, -198.1, 22.7] dxy= 39.5 dz=  2.7 search=True looked=957 goal=[156.2, -204.2, 22.2] giveups=0 bt=False
+t= 335.0 true=[154.9, -202.5, 23.5] dxy= 35.2 dz=  3.5 search=True looked=980 goal=[156.2, -204.2, 22.8] giveups=0 bt=False
+t= 340.0 true=[154.5, -208.6, 23.7] dxy= 29.0 dz=  3.7 search=True looked=1004 goal=[145.2, -221.2, 23.2] giveups=0 bt=False
+t= 345.0 true=[149.9, -219.7, 24.0] dxy= 17.6 dz=  4.0 search=True looked=1007 goal=[145.8, -221.8, 22.8] giveups=0 bt=False
+t= 350.0 true=[152.0, -221.9, 24.8] dxy= 15.5 dz=  4.8 search=True looked=1010 goal=[150.2, -223.2, 27.8] giveups=0 bt=False
+t= 355.0 true=[150.6, -225.7, 25.0] dxy= 11.6 dz=  5.0 search=True looked=1016 goal=[149.8, -226.2, 24.2] giveups=0 bt=False
+t= 360.0 true=[149.8, -220.2, 28.0] dxy= 17.1 dz=  8.0 search=True looked=1016 goal=[146.8, -221.8, 28.8] giveups=0 bt=False
+t= 365.0 true=[148.9, -218.5, 24.9] dxy= 18.8 dz=  4.9 search=True looked=1018 goal=[145.2, -217.2, 22.2] giveups=0 bt=False
+t= 370.0 true=[149.4, -220.8, 24.3] dxy= 16.5 dz=  4.3 search=True looked=1018 goal=[149.8, -221.2, 29.2] giveups=0 bt=False
+t= 375.0 true=[151.5, -221.2, 27.2] dxy= 16.2 dz=  7.2 search=True looked=1018 goal=[149.8, -221.2, 29.2] giveups=0 bt=False
+t= 380.0 true=[150.2, -229.1, 25.9] dxy=  8.2 dz=  5.9 search=True looked=1019 goal=[150.8, -228.2, 25.8] giveups=0 bt=False
+t= 385.0 true=[150.1, -229.5, 28.1] dxy=  7.8 dz=  8.1 search=True looked=1019 goal=[147.2, -228.8, 30.8] giveups=0 bt=False
+t= 390.0 true=[150.7, -225.8, 30.1] dxy= 11.5 dz= 10.1 search=True looked=1019 goal=[146.2, -218.2, 25.8] giveups=0 bt=False
+t= 395.0 true=[149.9, -221.2, 27.7] dxy= 16.1 dz=  7.7 search=True looked=1019 goal=[146.2, -223.8, 27.2] giveups=0 bt=False
+t= 400.0 true=[148.9, -232.4, 26.4] dxy=  5.0 dz=  6.4 search=True looked=1020 goal=[144.8, -234.8, 25.8] giveups=0 bt=False
+t= 405.0 true=[150.4, -226.9, 27.3] dxy= 10.3 dz=  7.3 search=True looked=1020 goal=[149.8, -223.8, 30.2] giveups=0 bt=False
+t= 410.0 true=[150.4, -224.3, 29.4] dxy= 13.0 dz=  9.4 search=True looked=1020 goal=[147.2, -226.8, 27.2] giveups=0 bt=False
+t= 415.0 true=[150.6, -230.9, 29.4] dxy=  6.4 dz=  9.4 search=True looked=1021 goal=[147.2, -232.2, 29.2] giveups=0 bt=False
+t= 420.0 true=[151.1, -227.4, 27.4] dxy=  9.9 dz=  7.4 search=True looked=1022 goal=[144.8, -214.8, 25.8] giveups=0 bt=False
+t= 425.0 true=[148.3, -216.7, 25.1] dxy= 20.6 dz=  5.1 search=True looked=1022 goal=[144.2, -215.8, 24.8] giveups=0 bt=False
+t= 430.0 true=[145.5, -212.3, 23.7] dxy= 25.4 dz=  3.7 search=True looked=1038 goal=[118.8, -208.2, 27.2] giveups=0 bt=False
+t= 435.0 true=[150.0, -218.2, 24.4] dxy= 19.1 dz=  4.4 search=True looked=1038 goal=[149.8, -223.8, 24.8] giveups=0 bt=False
+t= 440.0 true=[151.0, -226.0, 25.4] dxy= 11.3 dz=  5.4 search=True looked=1038 goal=[150.8, -225.8, 26.8] giveups=0 bt=False
+t= 445.0 true=[152.7, -217.7, 25.6] dxy= 19.8 dz=  5.6 search=True looked=1038 goal=[151.8, -215.2, 24.8] giveups=0 bt=False
+t= 450.0 true=[146.3, -209.2, 23.8] dxy= 28.3 dz=  3.8 search=True looked=1038 goal=[140.8, -208.2, 23.2] giveups=0 bt=False
+t= 455.0 true=[141.8, -203.1, 23.3] dxy= 35.2 dz=  3.3 search=True looked=1041 goal=[118.8, -208.2, 27.2] giveups=0 bt=False
+t= 460.0 true=[130.6, -203.4, 25.0] dxy= 39.0 dz=  5.0 search=True looked=1041 goal=[118.8, -208.2, 27.2] giveups=0 bt=False
+t= 465.0 true=[121.2, -206.4, 27.7] dxy= 42.2 dz=  7.7 search=True looked=1057 goal=[118.8, -208.2, 27.2] giveups=0 bt=False
+t= 470.0 true=[127.1, -206.5, 26.6] dxy= 38.4 dz=  6.6 search=True looked=1057 goal=[127.2, -207.2, 25.8] giveups=0 bt=False
+t= 475.0 true=[130.2, -205.7, 24.4] dxy= 37.3 dz=  4.4 search=True looked=1057 goal=[131.2, -207.2, 23.2] giveups=0 bt=False
+t= 480.0 true=[136.8, -204.6, 23.2] dxy= 35.2 dz=  3.2 search=True looked=1058 goal=[126.8, -204.2, 17.8] giveups=0 bt=False
+t= 485.0 true=[131.8, -204.1, 22.5] dxy= 37.8 dz=  2.5 search=True looked=1058 goal=[136.8, -204.8, 23.8] giveups=0 bt=False
+t= 490.0 true=[129.2, -204.5, 22.7] dxy= 38.8 dz=  2.7 search=True looked=1058 goal=[128.2, -205.2, 27.2] giveups=0 bt=False
+t= 495.0 true=[130.1, -204.6, 25.7] dxy= 38.3 dz=  5.7 search=True looked=1058 goal=[128.2, -205.2, 27.2] giveups=0 bt=False
+t= 500.0 true=[130.5, -203.3, 23.5] dxy= 39.2 dz=  3.5 search=True looked=1058 goal=[127.2, -203.8, 17.8] giveups=0 bt=False
+t= 505.0 true=[128.7, -202.0, 18.6] dxy= 41.2 dz= -1.4 search=True looked=1058 goal=[127.8, -202.2, 14.2] giveups=0 bt=False
+t= 510.0 true=[129.0, -200.5, 15.2] dxy= 42.4 dz= -4.8 search=True looked=1058 goal=[123.2, -207.2, 19.8] giveups=0 bt=False
+t= 515.0 true=[124.9, -204.9, 18.4] dxy= 41.0 dz= -1.6 search=True looked=1058 goal=[122.2, -208.2, 21.2] giveups=0 bt=False
+t= 520.0 true=[122.5, -205.6, 18.0] dxy= 42.0 dz= -2.0 search=True looked=1058 goal=[119.8, -207.2, 20.2] giveups=0 bt=False
+t= 525.0 true=[123.4, -206.4, 21.1] dxy= 40.8 dz=  1.1 search=True looked=1058 goal=[124.2, -210.8, 25.2] giveups=0 bt=False
+t= 530.0 true=[125.3, -206.6, 24.2] dxy= 39.4 dz=  4.2 search=True looked=1058 goal=[126.2, -209.2, 24.2] giveups=0 bt=False
+t= 535.0 true=[124.5, -205.8, 26.6] dxy= 40.5 dz=  6.6 search=True looked=1058 goal=[123.2, -205.8, 30.8] giveups=0 bt=False
+t= 540.0 true=[126.4, -205.0, 28.6] dxy= 40.0 dz=  8.6 search=True looked=1058 goal=[130.8, -207.2, 23.8] giveups=0 bt=False
+t= 545.0 true=[130.0, -203.9, 26.5] dxy= 38.9 dz=  6.5 search=True looked=1058 goal=[126.8, -202.2, 30.8] giveups=0 bt=False
+t= 550.0 true=[129.9, -204.3, 26.2] dxy= 38.7 dz=  6.2 search=True looked=1058 goal=[124.2, -210.8, 25.2] giveups=0 bt=False
+t= 555.0 true=[128.7, -201.9, 28.4] dxy= 41.3 dz=  8.4 search=True looked=1058 goal=[126.8, -202.2, 30.8] giveups=0 bt=False
+t= 560.0 true=[127.2, -202.6, 30.4] dxy= 41.5 dz= 10.4 search=True looked=1058 goal=[132.8, -203.2, 26.8] giveups=0 bt=False
+t= 565.0 true=[132.0, -199.2, 25.4] dxy= 42.1 dz=  5.4 search=True looked=1059 goal=[138.2, -196.8, 22.2] giveups=0 bt=False
+t= 570.0 true=[132.5, -198.1, 24.0] dxy= 42.9 dz=  4.0 search=True looked=1064 goal=[127.8, -197.2, 21.2] giveups=0 bt=False
+t= 575.0 true=[129.6, -200.0, 20.3] dxy= 42.5 dz=  0.3 search=True looked=1068 goal=[128.8, -200.2, 18.2] giveups=0 bt=False
+t= 580.0 true=[129.0, -199.8, 18.6] dxy= 42.9 dz= -1.4 search=True looked=1068 goal=[123.8, -205.2, 11.2] giveups=0 bt=False
+t= 585.0 true=[125.1, -203.3, 13.4] dxy= 42.1 dz= -6.6 search=True looked=1068 goal=[121.8, -206.2, 11.2] giveups=0 bt=False
+t= 590.0 true=[125.5, -203.3, 12.6] dxy= 41.9 dz= -7.4 search=True looked=1068 goal=[126.2, -206.2, 4.8] giveups=0 bt=False
+t= 595.0 true=[127.4, -203.7, 8.4] dxy= 40.5 dz=-11.6 search=True looked=1068 goal=[126.2, -204.8, 5.2] giveups=0 bt=False
+t= 600.0 true=[127.0, -205.6, 4.9] dxy= 39.2 dz=-15.1 search=True looked=1068 goal=[125.2, -206.8, 1.8] giveups=0 bt=False
+t= 605.0 true=[127.1, -204.8, 3.0] dxy= 39.8 dz=-17.0 search=True looked=1068 goal=[129.8, -202.2, 9.2] giveups=0 bt=False
+t= 610.0 true=[128.2, -201.5, 5.9] dxy= 41.9 dz=-14.1 search=True looked=1068 goal=[129.8, -202.2, 9.2] giveups=0 bt=False
+t= 615.0 true=[130.5, -200.0, 6.7] dxy= 42.1 dz=-13.3 search=True looked=1068 goal=[130.2, -201.8, 3.2] giveups=0 bt=False
+t= 620.0 true=[129.7, -198.4, 4.1] dxy= 43.8 dz=-15.9 search=True looked=1071 goal=[128.2, -197.8, 8.8] giveups=0 bt=False
+t= 625.0 true=[130.1, -197.5, 7.3] dxy= 44.5 dz=-12.7 search=True looked=1073 goal=[128.2, -197.8, 8.8] giveups=0 bt=False
+t= 630.0 true=[131.1, -200.3, 6.6] dxy= 41.5 dz=-13.4 search=True looked=1076 goal=[127.8, -203.8, 7.2] giveups=0 bt=False
+t= 635.0 true=[123.7, -201.2, 9.3] dxy= 44.7 dz=-10.7 search=True looked=1081 goal=[119.2, -203.2, 12.8] giveups=0 bt=False
+t= 640.0 true=[123.3, -204.1, 9.2] dxy= 42.6 dz=-10.8 search=True looked=1087 goal=[119.2, -203.2, 12.8] giveups=0 bt=False
+t= 645.0 true=[119.5, -202.4, 9.7] dxy= 46.3 dz=-10.3 search=True looked=1105 goal=[116.2, -204.2, 6.8] giveups=0 bt=False
+t= 650.0 true=[121.9, -201.1, 8.4] dxy= 45.9 dz=-11.6 search=True looked=1112 goal=[119.8, -197.8, 7.2] giveups=0 bt=False
+t= 655.0 true=[122.5, -200.8, 8.0] dxy= 45.7 dz=-12.0 search=True looked=1128 goal=[123.8, -198.2, 11.2] giveups=0 bt=False
+t= 660.0 true=[125.1, -204.0, 7.0] dxy= 41.6 dz=-13.0 search=True looked=1134 goal=[122.2, -208.2, 4.8] giveups=0 bt=False
+t= 665.0 true=[122.7, -202.7, 5.8] dxy= 44.0 dz=-14.2 search=True looked=1134 goal=[118.8, -204.8, 9.2] giveups=0 bt=False
+t= 670.0 true=[121.1, -202.5, 7.9] dxy= 45.2 dz=-12.1 search=True looked=1134 goal=[116.8, -205.8, 4.2] giveups=0 bt=False
+t= 675.0 true=[117.9, -203.1, 6.2] dxy= 46.9 dz=-13.8 search=True looked=1138 goal=[116.2, -205.8, 4.2] giveups=0 bt=False
+t= 680.0 true=[120.6, -203.5, 4.6] dxy= 44.8 dz=-15.4 search=True looked=1155 goal=[111.8, -203.8, 6.8] giveups=0 bt=False
+t= 685.0 true=[122.7, -202.1, 6.9] dxy= 44.5 dz=-13.1 search=True looked=1156 goal=[125.8, -203.8, 13.8] giveups=0 bt=False
+t= 690.0 true=[126.3, -202.1, 9.9] dxy= 42.4 dz=-10.1 search=True looked=1156 goal=[125.8, -203.8, 13.8] giveups=0 bt=False
+t= 695.0 true=[127.6, -199.5, 13.0] dxy= 43.9 dz= -7.0 search=True looked=1156 goal=[125.8, -197.2, 14.2] giveups=0 bt=False
+t= 700.0 true=[123.1, -198.9, 9.8] dxy= 46.9 dz=-10.2 search=True looked=1157 goal=[116.8, -204.2, 6.2] giveups=0 bt=False
+t= 705.0 true=[125.5, -205.4, 7.0] dxy= 40.2 dz=-13.0 search=True looked=1157 goal=[124.2, -206.8, 6.2] giveups=0 bt=False
+t= 710.0 true=[123.2, -200.0, 6.9] dxy= 45.9 dz=-13.1 search=True looked=1157 goal=[119.2, -197.2, 10.8] giveups=0 bt=False
+t= 715.0 true=[122.3, -204.4, 4.4] dxy= 43.0 dz=-15.6 search=True looked=1157 goal=[120.2, -206.2, 3.2] giveups=0 bt=False
+t= 720.0 true=[121.3, -199.4, 6.7] dxy= 47.5 dz=-13.3 search=True looked=1157 goal=[118.2, -197.8, 10.8] giveups=0 bt=False
+t= 725.0 true=[120.3, -199.5, 10.0] dxy= 48.1 dz=-10.0 search=True looked=1165 goal=[116.2, -203.8, 17.2] giveups=0 bt=False
+t= 730.0 true=[120.6, -201.5, 12.9] dxy= 46.3 dz= -7.1 search=True looked=1165 goal=[116.2, -203.8, 17.2] giveups=0 bt=False
+t= 735.0 true=[119.8, -202.2, 15.9] dxy= 46.3 dz= -4.1 search=True looked=1165 goal=[116.2, -203.8, 17.2] giveups=0 bt=False
+t= 740.0 true=[119.9, -204.1, 18.6] dxy= 44.8 dz= -1.4 search=True looked=1165 goal=[137.8, -203.8, 24.8] giveups=0 bt=False
+t= 745.0 true=[131.4, -204.0, 21.7] dxy= 38.1 dz=  1.7 search=True looked=1165 goal=[136.2, -204.8, 24.2] giveups=0 bt=False
+t= 750.0 true=[142.9, -203.1, 23.6] dxy= 34.9 dz=  3.6 search=True looked=1165 goal=[143.8, -206.2, 24.8] giveups=0 bt=False
+t= 755.0 true=[146.0, -206.5, 24.3] dxy= 31.1 dz=  4.3 search=True looked=1165 goal=[143.8, -208.8, 23.8] giveups=0 bt=False
+t= 760.0 true=[147.2, -208.0, 24.8] dxy= 29.4 dz=  4.8 search=True looked=1165 goal=[146.2, -216.2, 26.2] giveups=0 bt=False
+t= 765.0 true=[149.7, -210.6, 25.9] dxy= 26.7 dz=  5.9 search=True looked=1165 goal=[145.2, -210.8, 25.8] giveups=0 bt=False
+t= 770.0 true=[152.6, -214.9, 24.5] dxy= 22.6 dz=  4.5 search=True looked=1165 goal=[146.2, -217.8, 25.2] giveups=0 bt=False
+t= 775.0 true=[150.5, -216.1, 25.2] dxy= 21.1 dz=  5.2 search=True looked=1165 goal=[152.2, -219.2, 21.8] giveups=0 bt=False
+t= 780.0 true=[154.0, -215.7, 24.1] dxy= 22.0 dz=  4.1 search=True looked=1173 goal=[147.2, -205.2, 21.8] giveups=0 bt=False
+t= 785.0 true=[147.2, -213.2, 22.7] dxy= 24.3 dz=  2.7 search=True looked=1173 goal=[144.8, -213.8, 20.8] giveups=0 bt=False
+t= 790.0 true=[152.9, -210.2, 24.3] dxy= 27.3 dz=  4.3 search=True looked=1173 goal=[147.8, -204.8, 22.2] giveups=0 bt=False
+t= 795.0 true=[151.1, -207.6, 24.4] dxy= 29.7 dz=  4.4 search=True looked=1173 goal=[144.2, -210.8, 21.2] giveups=0 bt=False
+t= 800.0 true=[150.4, -216.8, 26.4] dxy= 20.5 dz=  6.4 search=True looked=1173 goal=[144.2, -210.8, 21.2] giveups=0 bt=False
+t= 805.0 true=[148.9, -212.2, 23.4] dxy= 25.1 dz=  3.4 search=True looked=1173 goal=[153.8, -213.8, 21.8] giveups=0 bt=False
+t= 810.0 true=[153.4, -218.4, 23.9] dxy= 19.2 dz=  3.9 search=True looked=1174 goal=[147.8, -220.2, 30.8] giveups=0 bt=False
+t= 815.0 true=[154.1, -213.8, 23.5] dxy= 23.8 dz=  3.5 search=True looked=1176 goal=[154.2, -209.2, 21.8] giveups=0 bt=False
+t= 820.0 true=[152.1, -220.2, 24.8] dxy= 17.2 dz=  4.8 search=True looked=1176 goal=[150.2, -212.8, 26.2] giveups=0 bt=False
+t= 825.0 true=[152.8, -217.8, 24.9] dxy= 19.6 dz=  4.9 search=True looked=1176 goal=[153.8, -214.2, 21.8] giveups=0 bt=False
+t= 830.0 true=[151.0, -216.6, 25.6] dxy= 20.7 dz=  5.6 search=True looked=1176 goal=[149.8, -227.8, 21.8] giveups=0 bt=False
+t= 835.0 true=[151.4, -221.6, 27.0] dxy= 15.7 dz=  7.0 search=True looked=1176 goal=[149.8, -215.8, 26.8] giveups=0 bt=False
+t= 840.0 true=[150.4, -222.8, 27.0] dxy= 14.5 dz=  7.0 search=True looked=1176 goal=[151.8, -230.8, 27.8] giveups=0 bt=False
+t= 845.0 true=[151.7, -228.6, 23.9] dxy=  8.8 dz=  3.9 search=True looked=1176 goal=[150.2, -229.2, 21.2] giveups=0 bt=False
+t= 850.0 true=[152.7, -232.4, 26.3] dxy=  5.6 dz=  6.3 search=True looked=1177 goal=[151.2, -232.2, 28.8] giveups=0 bt=False
+t= 855.0 true=[146.6, -236.3, 24.6] dxy=  3.5 dz=  4.6 search=True looked=1177 goal=[142.2, -237.8, 20.8] giveups=0 bt=False
+t= 860.0 true=[147.1, -236.9, 24.6] dxy=  2.9 dz=  4.6 search=True looked=1177 goal=[142.2, -236.2, 22.2] giveups=0 bt=False
+t= 865.0 true=[147.9, -236.2, 22.5] dxy=  2.3 dz=  2.5 search=True looked=1180 goal=[146.2, -227.2, 23.8] giveups=0 bt=False
+rescued {0: 865.6}

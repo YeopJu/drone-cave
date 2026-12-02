@@ -25,8 +25,13 @@ const MIX_TILT = 0.35;           // share of a rotor's thrust the roll/pitch dem
 const MIX_YAW = 0.25;            // same for the yaw demand
 
 // ---------------------------------------------------------------- scene
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(window.devicePixelRatio);
+// ?lo=1: low-spec mode for slow PCs -- no antialiasing, small pixels, 30 fps, heavy overlays start off.
+// ?lo=2: one step lower -- 0.5x pixels, 24 fps.
+const LOW_LEVEL = Number(new URLSearchParams(location.search).get("lo")) || 0;
+const LOW_SPEC = LOW_LEVEL > 0;
+const LOW_FPS = LOW_LEVEL >= 2 ? 24 : 30;
+const renderer = new THREE.WebGLRenderer({ antialias: !LOW_SPEC });
+renderer.setPixelRatio(LOW_LEVEL >= 2 ? 0.5 : LOW_SPEC ? 0.6 : window.devicePixelRatio);   // render small, the browser upscales
 renderer.setSize(innerWidth, innerHeight);
 renderer.autoClear = false;
 document.body.prepend(renderer.domElement);
@@ -840,11 +845,17 @@ $("opacity").oninput = (e) => caveMats.forEach((m) => { m.opacity = e.target.val
 $("final").onclick = () => { $("final").style.display = "none"; };
 // Start views can come from the URL, e.g. /viewer/?main=chase&inset=map
 if (new URLSearchParams(location.search).get("follow") === "1") $("cFollow").checked = true;
+if (LOW_SPEC) {
+  for (const id of ["cLidar", "cTrail", "cMap", "cDebug", "cLinks"]) $(id).checked = false;
+  $("mainView").value = "fpv";       // one view drawn per frame instead of two (?main= / ?inset= still win)
+  $("insetView").value = "off";
+}
 for (const k of ["main", "inset"]) {
   const v = new URLSearchParams(location.search).get(k);
   if (v) $(`${k}View`).value = v;
 }
 $("mainView").onchange = $("insetView").onchange = updateFpvHud;
+if (LOW_SPEC) updateFpvHud();
 const swapViews = () => {
   if (insetView() === "off") return;
   [$("mainView").value, $("insetView").value] = [insetView(), mainView()];
@@ -890,6 +901,7 @@ renderer.setScissorTest(true);
 let lastFrame = performance.now();
 renderer.setAnimationLoop(() => {
   const now = performance.now();
+  if (LOW_SPEC && now - lastFrame < 1000 / LOW_FPS) return;
   const dt = Math.min((now - lastFrame) / 1000, 0.1);
   lastFrame = now;
   for (const g of drones) {

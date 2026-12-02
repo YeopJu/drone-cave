@@ -1,0 +1,68 @@
+pybullet build time: Oct 21 2025 10:47:45
+t=  30s score=None
+t=  60s score=None
+t=  90s score=None
+t= 120s score=None
+t= 150s score=None
+t= 180s score=None
+t= 210s score=None
+t= 240s score=None
+t= 270s score=None
+t= 300s score=None
+t= 330s score=None
+t= 360s score=None
+t= 390s score=None
+t= 420s score=None
+t= 450s score=None
+t= 480s score=None
+t= 510s score=None
+t= 540s score=None
+t= 570s score=None
+t= 600s score=None
+t= 630s score=None
+t= 660s score=None
+t= 690s score=None
+t= 720s score=None
+t= 750s score=None
+t= 780s score=None
+t= 810s score=None
+t= 840s score=None
+t= 870s score=None
+t= 900s score=None
+t= 930s score=None
+t= 960s score=None
+t= 990s score=None
+t=1020s score=None
+{
+ "mission": "rescue",
+ "difficulty": "\ud558",
+ "score": null,
+ "lap_time_s": null,
+ "success": false,
+ "rescued_at_s": {
+  "0": 325.7
+ },
+ "laps_s": {},
+ "artifacts_found": 1,
+ "artifacts_total": 1,
+ "returned": [],
+ "crashed": [],
+ "crash_cause": {},
+ "collisions": [
+  36
+ ],
+ "worst_hit_ms": [
+  1.47
+ ],
+ "out_of_course": [],
+ "battery_dead": [],
+ "coverage": 0.055,
+ "final_drift_m": [
+  2.5
+ ],
+ "distance_m": [
+  758.6
+ ],
+ "time_s": 1028.4
+}
+recorded runs\pid_seed2.json

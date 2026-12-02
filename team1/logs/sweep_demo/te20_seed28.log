@@ -1,0 +1,22 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, -0.0, 1.5] pose_err=None goal=None enter
+t=   60 wall=  173s true=[67.7, 0.9, 7.9] pose_err=None goal=[68.25, 0.25, 9.75] rescue
+t=  120 wall=  374s true=[99.3, -81.9, 7.8] pose_err=None goal=[99.25, -86.25, 8.25] rescue
+t=  180 wall=  587s true=[132.8, -150.9, 6.8] pose_err=None goal=[134.75, -153.25, 8.25] rescue
+t=  240 wall=  826s true=[147.0, -222.1, 24.9] pose_err=None goal=[143.25, -223.25, 24.25] search
+t=  300 wall= 1236s true=[148.7, -228.6, 26.5] pose_err=None goal=[139.75, -230.75, 26.25] search
+t=  360 wall= 1676s true=[147.9, -227.9, 25.2] pose_err=None goal=[139.75, -230.25, 23.75] search
+t=  420 wall= 2100s true=[149.3, -229.4, 32.0] pose_err=None goal=[136.25, -231.25, 24.25] search
+t=  480 wall= 2449s true=[148.5, -226.0, 27.5] pose_err=None goal=[138.25, -232.25, 24.25] search
+t=  540 wall= 2744s true=[147.3, -232.6, 27.6] pose_err=None goal=[140.25, -232.75, 25.25] search
+t=  600 wall= 3007s true=[148.4, -231.9, 29.3] pose_err=None goal=[140.25, -232.25, 26.75] search
+t=  660 wall= 3204s true=[148.8, -227.3, 28.0] pose_err=None goal=[142.25, -231.75, 29.75] search
+t=  720 wall= 3384s true=[149.0, -230.9, 30.7] pose_err=None goal=[141.75, -235.75, 26.75] search
+t=  780 wall= 3571s true=[150.6, -225.5, 31.8] pose_err=None goal=[140.25, -233.75, 21.25] search
+t=  840 wall= 3795s true=[148.8, -218.9, 26.6] pose_err=None goal=[140.25, -229.75, 20.25] search
+t=  900 wall= 3989s true=[148.7, -219.8, 26.2] pose_err=None goal=[142.25, -230.25, 21.75] search
+t=  960 wall= 4205s true=[146.9, -210.1, 23.6] pose_err=None goal=[149.75, -218.25, 28.75] search
+t= 1020 wall= 4414s true=[147.9, -210.4, 25.0] pose_err=None goal=[140.25, -219.75, 19.75] search
+t= 1080 wall= 4614s true=[130.6, -206.6, 25.2] pose_err=None goal=[131.25, -215.75, 22.75] search
+{"success": false, "lap_time_s": null, "rescued_at_s": {}, "crashed": [], "crash_cause": {}, "collisions": [126], "worst_hit_ms": [1.35], "out_of_course": [0], "battery_dead": [], "final_drift_m": [4.2], "time_s": 1136.3, "battery_end": 0.008, "battery_min": 0.008}

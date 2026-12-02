@@ -1,0 +1,3 @@
+te20 seed0 t=  420 wall=  453s true=[127.4, -149.0, 7.4] pose_err=2.48 goal=None search corr=[-0.3, -0.4, -0.1] crumbs=126
+te0 seed1 {"success": true, "lap_time_s": 696.1, "rescued_at_s": {"0": 399.7}, "crashed": [], "crash_cause": {}, "collisions": [0], "worst_hit_ms": [0.0], "out_of_course": [], "battery_dead": [], "final_drift_m": [8.86], "time_s": 696.1}
+ALL DONE Thu Nov 26 21:06:27     2026

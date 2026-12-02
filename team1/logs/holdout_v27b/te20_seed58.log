@@ -1,0 +1,8 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, 0.0, 1.5] pose_err=0.0 goal=None entrance corr=[0.0, 0.0, 0.0] crumbs=0
+t=   60 wall=   70s true=[95.5, -5.4, 4.8] pose_err=0.53 goal=[100.25, -11.75, 5.25] search corr=[0.0, 0.0, 0.0] crumbs=45
+t=  120 wall=  141s true=[125.1, -119.5, 6.9] pose_err=1.0 goal=[122.25, -129.25, 8.75] search corr=[0.0, 0.0, 0.0] crumbs=107
+t=  180 wall=  212s true=[151.4, -179.1, 16.9] pose_err=1.07 goal=[147.75, -178.75, 18.75] search corr=[0.0, 0.0, 0.0] crumbs=155
+t=  240 wall=  284s true=[148.0, -202.0, 23.3] pose_err=0.83 goal=[146.75, -201.25, 23.75] search corr=[0.2, -0.1, -0.0] crumbs=182
+t=  300 wall=  356s true=[150.3, -201.7, 25.5] pose_err=0.78 goal=[150.18, -178.89, 16.21] home corr=[0.2, -0.2, 0.0] crumbs=202

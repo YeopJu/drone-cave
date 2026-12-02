@@ -1,0 +1,17 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, -0.0, 1.5] pose_err=0.0 goal=None entrance corr=[0.0, 0.0, 0.0] crumbs=0
+t=   60 wall=   72s true=[48.1, -8.5, 3.5] pose_err=0.26 goal=[59.25, -18.75, 0.25] search corr=[0.0, 0.0, 0.0] crumbs=21
+t=  120 wall=  150s true=[71.8, -0.9, 4.2] pose_err=0.59 goal=[75.25, -19.25, 2.25] search corr=[-0.3, -0.0, -0.1] crumbs=38
+t=  180 wall=  260s true=[75.1, -0.7, 8.9] pose_err=0.57 goal=[76.25, -6.25, 2.75] search corr=[-0.4, 0.1, -0.5] crumbs=48
+t=  240 wall=  346s true=[99.7, -54.1, 5.2] pose_err=0.67 goal=[102.25, -71.75, 4.25] search corr=[-0.9, 0.2, -0.3] crumbs=79
+t=  300 wall=  428s true=[121.0, -122.4, 5.7] pose_err=0.83 goal=[124.75, -137.75, 6.25] search corr=[-0.9, 0.2, -0.3] crumbs=116
+t=  360 wall=  513s true=[141.2, -152.7, 7.7] pose_err=0.95 goal=[137.25, -172.75, 6.75] search corr=[-0.9, 0.2, -0.3] crumbs=143
+t=  420 wall=  604s true=[147.3, -182.1, 20.7] pose_err=1.38 goal=[146.75, -200.25, 22.25] search corr=[-1.4, 0.5, -0.3] crumbs=169
+t=  480 wall=  689s true=[149.2, -226.5, 24.4] pose_err=1.15 goal=[148.0, -203.79, 24.64] home corr=[-1.4, 0.5, -0.3] crumbs=190
+t=  540 wall=  780s true=[149.0, -167.2, 8.1] pose_err=1.23 goal=[124.21, -143.33, 4.8] home corr=[-1.5, 0.4, -0.3] crumbs=176
+t=  600 wall=  878s true=[120.2, -112.2, 2.9] pose_err=0.45 goal=[101.6, -89.92, 3.7] home corr=[-0.6, 0.1, -0.4] crumbs=176
+t=  660 wall=  967s true=[100.7, -48.3, 5.2] pose_err=0.73 goal=[99.24, -26.44, 4.32] home corr=[-0.8, -0.0, -0.3] crumbs=176
+t=  720 wall= 1056s true=[68.1, -0.3, 3.5] pose_err=0.49 goal=[45.85, -8.41, 2.51] home corr=[-1.2, -0.2, 0.0] crumbs=176
+t=  780 wall= 1147s true=[-1.0, 1.5, 1.7] pose_err=0.32 goal=[12.16, 0.13, 1.62] land corr=[-0.7, -0.8, 0.1] crumbs=176
+{"success": true, "lap_time_s": 784.8, "rescued_at_s": {"0": 465.9}, "crashed": [], "crash_cause": {}, "collisions": [2], "worst_hit_ms": [0.93], "out_of_course": [], "battery_dead": [], "final_drift_m": [1.26], "time_s": 784.8}

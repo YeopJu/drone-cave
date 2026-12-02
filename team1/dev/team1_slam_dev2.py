@@ -1,0 +1,764 @@
+"""Team 1, steps 2-6: LiDAR SLAM, planning on the map it builds, and a breadcrumb return.
+
+    python -m cavesim.run --agent agents.team1_slam --map rescue_easy --drones 1 --lidar lite
+
+No recorded route: everything the drone knows of the cave comes from its own LiDAR on this flight.
+
+Mapping. A 0.5 m voxel grid of log-odds (int8). Each sweep adds HIT to the voxels the returns land
+in and takes FREE off the voxels the beams passed through, so a one-off return (rotor dust below
+1 m, a stray reflection) is cleared again by the beams that see past it. Beams with no return are
+carved only below the propeller shadow (ELEV_MAX): up there "no return" means "blocked by the
+frame", not "open".
+
+Localisation. obs.pos drifts (~0.2-1 % of the distance flown). pose = obs.pos + corr, and corr is
+fitted by matching each sweep against map voxels first seen more than OLD_S ago: on new ground
+there are none and the odometry stands; flying back through mapped ground, the sweep is pulled
+onto what was mapped there, so the map, the breadcrumbs and the pose stay in one frame.
+Translation-only ICP (point to voxel centre), a step taken GAIN at a time; fits with too few
+matches or a jump over MAX_JUMP are dropped.
+
+Planning. Every REPLAN_S, in a box around the drone: traversable = seen free and at least CLEAR
+from any occupied voxel; Dijkstra (skimage MCP) from the drone over it. Outbound the goal is the
+target if reachable, else the frontier (traversable next to unknown) minimising
+path length + straight-line distance on to the target. Homebound it is the reachable breadcrumb
+closest to the entrance along the (loop-pruned) chain. Outside the cave the last leg flies on GPS.
+
+Flight. A carrot LOOK m along the path, speed limited by the nearest return ahead and pushed off
+walls closer than PUSH_R, under 2 m/s (the crash speed) everywhere.
+"""
+import numpy as np
+from scipy.ndimage import binary_dilation, distance_transform_edt
+from scipy.spatial import cKDTree
+from skimage.graph import MCP_Geometric
+
+from cavesim.api import Agent, Command, body_rotation
+
+# map
+VOX = 0.5                 # m
+HIT, FREE = 2, 1          # log-odds steps
+L_MIN, L_MAX = -10, 20
+OCC = 3                   # log-odds at or above: occupied (two hits)
+CARVE_MAX = 20.0          # m of free space carved along a beam
+BEAM_STRIDE = 2           # carve every 2nd beam
+MAP_EVERY = 2             # ticks between map updates
+GROW = 20.0               # m added to the grid when it has to grow
+T_UNIT = 5.0              # s per step of the first-seen time (uint8)
+
+# localisation
+REG_EVERY = 5             # ticks between registrations
+OLD_S = 45.0              # s: only voxels at least this old anchor the pose
+REG_R = 15.0              # m: returns and reference voxels within this range
+REG_PTS = 500
+GAIN = 0.3
+MAX_JUMP = 1.5            # m
+
+# planning
+PLAN_XY, PLAN_Z = 25.0, 10.0   # m: half-size of the planning box
+CLEAR = 0.7               # m from rock to plan through
+WALL_W = 3.0              # extra cost per m inside 1.5 m of rock
+REPLAN_S = 2.0
+SWITCH_GAIN = 3.0         # m a new frontier must beat the current goal by
+TARGET_W = 1.5            # weight of the straight-line distance from a frontier on to the target
+MIN_FRONT = 3.0           # m: frontiers closer than this to the drone are not goals
+REACHED_R = 2.5           # m around a frontier goal already reached: no longer a goal
+GIVEUP_S = 40.0           # s without getting GIVEUP_GAIN closer to a goal: give it up
+GIVEUP_GAIN = 1.0         # m
+GIVEUP_R = 6.0            # m around a given-up goal: no longer a goal
+GIVEUP_TARGET_S = 60.0    # s the target itself is left out after it was given up
+WIDE_BOX = 2.0            # x the planning box, when nothing is left to go for in the normal one
+CRUMB_STEP = 2.0
+CRUMB_LOOP = 2.5          # m: back this close to an older crumb, cut the loop out
+
+# flight
+LOOK = 1.5                # m carrot
+V_MAX = 1.5               # m/s horizontal, with rock close to the side...
+V_FAST = 2.5              # m/s ...up to this with room (crash speed into rock is 2 m/s; the braking on
+SLOW_CLEAR = 1.5          # m      rock ahead below still applies)
+FAST_CLEAR = 2.5          # m
+CLEAR_BAND = 0.8          # m: rock within this of the drone's height counts as "to the side"
+TUBE_R = 0.8              # m: radius of the flight tube ahead that braking looks into
+VZ_MAX = 0.6
+PUSH_R = 1.0              # m
+YAW_RATE_MAX = 0.6
+TURN_DEADBAND = np.radians(40.0)
+SEARCH_RINGS = [(4.0, 6), (8.0, 8), (12.0, 10), (16.0, 12), (20.0, 14), (24.0, 16)]   # (radius m, points)
+                                                                  # around the hint; it may be 20 m off
+SEARCH_POINT_S = 12.0     # s at most per search point
+SEARCH_MISS_PLANS = 3     # plans in a row with nothing reachable there: skip the point
+SEARCH_XY_R = 3.0         # m: a search point (or an off hint) counts as reached this close sideways...
+HINT_DZ = 15.0            # m: ...at any height within this of an off hint
+LOW_W = 2.0               # per m above the lowest reachable voxel there: search near the floor
+SEARCH_YAW_RATE = 0.5     # rad/s while searching: sweep the detector's 120 deg around
+RESCUE_R = 2.5            # m: survivor this close and in view counts as reached
+HOLD_S = 2.0
+STUCK_S = 3.0
+STUCK_BLOCK_R = 0.75      # m: ball left out of the plan ahead of a drone that is stuck...
+STUCK_BLOCK_S = 120.0     # s ...for this long
+KEEP_FREE_R = 1.0         # m around the drone never blocked
+ESCAPE_VZ = 1.2           # m/s down when stuck (ceiling suction is 35 % of g within 0.8 m)
+ESCAPE_S = 2.5            # s
+ESCAPE_ROOM = 2.0         # m of floor clearance needed for the hard descent
+CEIL_SOFT = 1.5           # m: rock this close straight above makes a voxel dear...
+CEIL_W = 6.0              # ...by this much (per voxel step)
+CEIL_FLY = 1.0            # m: rock this close above in flight: descend
+SMOOTH_CLEAR = 1.5        # m of room along a straightened path leg
+SMOOTH_MAX = 40           # voxels (20 m) at most per straight leg
+LAND_XY = 0.5             # m from the base: hold over it and descend...
+LAND_AGL = 0.5            # m: ...and land from this height
+FLOOR_SOFT = 2.5          # m: rock this close straight below makes a voxel dear...
+FLOOR_W = 2.0             # ...by this much (per voxel step)
+AREA_MOVE = 5.0           # m: searching and no further than this in AREA_STALL_S...
+AREA_STALL_S = 90.0       # s ...means the way on from here is blocked: back off along the breadcrumbs
+BACKTRACK_D = 25.0        # m back
+BACKTRACK_S = 45.0        # s at most for it
+
+NB6 = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]])
+
+
+def wrap(a):
+    return (a + np.pi) % (2 * np.pi) - np.pi
+
+
+class VoxelMap:
+    """Dense log-odds grid that grows when the drone flies off its edge."""
+
+    def __init__(self, center):
+        half = np.array([40.0, 40.0, 15.0])
+        self.origin = np.floor((np.asarray(center) - half) / VOX).astype(int)   # index of voxel [0, 0, 0]
+        shape = tuple((2 * half / VOX).astype(int))
+        self.L = np.zeros(shape, np.int8)
+        self.t0 = np.full(shape, 255, np.uint8)     # first time occupied, in T_UNIT; 255 = never
+
+    def index(self, pts):
+        return np.floor(np.asarray(pts) / VOX).astype(int) - self.origin
+
+    def center(self, idx):
+        return (np.asarray(idx) + self.origin + 0.5) * VOX
+
+    def ensure(self, lo, hi):
+        ilo, ihi = self.index(lo), self.index(hi)
+        shape = np.array(self.L.shape)
+        if (ilo >= 0).all() and (ihi < shape).all():
+            return
+        g = int(GROW / VOX)
+        add_lo = np.where(ilo < 0, -ilo + g, 0)
+        add_hi = np.where(ihi >= shape, ihi - shape + 1 + g, 0)
+        new = tuple(shape + add_lo + add_hi)
+        L, t0 = np.zeros(new, np.int8), np.full(new, 255, np.uint8)
+        sl = tuple(slice(a, a + s) for a, s in zip(add_lo, shape))
+        L[sl], t0[sl] = self.L, self.t0
+        self.L, self.t0, self.origin = L, t0, self.origin - add_lo
+
+    def flat(self, pts):
+        return np.unique(np.ravel_multi_index(self.index(pts).T, self.L.shape))
+
+    def integrate(self, free_pts, hit_pts, t):
+        self.ensure(np.minimum(free_pts.min(0), hit_pts.min(0)), np.maximum(free_pts.max(0), hit_pts.max(0)))
+        L = self.L.reshape(-1)
+        f = self.flat(free_pts)
+        L[f] = np.maximum(L[f].astype(np.int16) - FREE, L_MIN)
+        h = self.flat(hit_pts)
+        L[h] = np.minimum(L[h].astype(np.int16) + HIT, L_MAX)
+        t0 = self.t0.reshape(-1)
+        new = h[(L[h] >= OCC) & (t0[h] == 255)]
+        t0[new] = min(int(t / T_UNIT), 254)
+
+    def crop(self, c, half):
+        lo = np.maximum(self.index(c - half), 0)
+        hi = np.minimum(self.index(c + half) + 1, self.L.shape)
+        sl = tuple(slice(a, b) for a, b in zip(lo, hi))
+        return sl, lo
+
+    def old_occupied(self, c, r, t_before):
+        sl, lo = self.crop(c, np.full(3, r))
+        ok = (self.L[sl] >= OCC) & (self.t0[sl] < t_before / T_UNIT)
+        return self.center(np.argwhere(ok) + lo)
+
+    def occupied_near(self, c, half, n):
+        sl, lo = self.crop(c, half)
+        idx = np.argwhere(self.L[sl] >= OCC)
+        if len(idx) > n:
+            idx = idx[:: len(idx) // n + 1]
+        return self.center(idx + lo)
+
+
+class SlamAgent(Agent):
+    def __init__(self, drone_id, n_drones, info):
+        super().__init__(drone_id, n_drones, info)
+        self.base = np.array(info["base"], dtype=float)
+        self.target = np.array(info["target"], dtype=float)
+        self.hint = self.target.copy()
+        self.hint_err = float(info.get("target_error_m") or 0.0)   # how far off the hint may be
+        self.search, self.search_since = None, None     # search points around the hint, once there
+        self.search_miss = 0               # plans in a row with nothing reachable at the search point
+        self.heading = None                # nose direction held until the way on swings past TURN_DEADBAND
+        self.entrance = np.array(info["entrance"] or self.base, dtype=float)
+        self.mount = np.array(info.get("lidar_mount", [0.0, 0.0, 0.0]), dtype=float)
+        self.map = VoxelMap(self.base)
+        self.corr = np.zeros(3)
+        self.mode = "entrance"
+        self.tick = 0
+        self.path, self.path_i, self.goal, self.goal_score = [], 0, None, np.inf
+        self.next_plan = 0.0
+        self.crumbs = []
+        self.reached = []                  # frontier goals already stood at
+        self.given_up = []                 # goals we could not get closer to
+        self.goal_track = None             # (goal, closest distance so far, when) for give_up_check
+        self.target_blocked_until = -1.0
+        self.target_giveups = 0            # times the target itself was given up
+        self.blocks = []                   # (centre, until): balls ahead of where the drone got stuck
+        self.v_cap = V_MAX                 # last speed_cap(), for the carrot distance
+        self.area_ref = None               # (t, pose) for area_check
+        self.backtrack, self.backtrack_since = None, 0.0   # breadcrumb flown back to after a stall
+        self.hold_since = None
+        self.stuck_ref = None              # (t, pose) when the window started
+        self.backoff_until, self.backoff_v = -1.0, np.zeros(3)
+        self.last_v = np.zeros(3)
+        self.map_pts, self.map_pts_t = [], -1.0
+
+    # ------------------------------------------------------------------ SLAM
+    def sense(self, obs):
+        R = body_rotation(obs.roll, obs.pitch, obs.yaw)
+        pose = np.asarray(obs.pos, dtype=float) + self.corr
+        hits = np.asarray(obs.lidar, dtype=float).reshape(-1, 3) @ R.T + pose
+        if self.tick % REG_EVERY == 0 and len(hits):
+            self.register(hits, pose, obs.t)
+            pose = np.asarray(obs.pos, dtype=float) + self.corr
+            hits = np.asarray(obs.lidar, dtype=float).reshape(-1, 3) @ R.T + pose
+        if self.tick % MAP_EVERY == 0 and len(hits):
+            dirs = np.asarray(obs.lidar_dirs, dtype=float)[::BEAM_STRIDE]
+            rng = np.asarray(obs.lidar_ranges, dtype=float)[::BEAM_STRIDE]
+            # Only beams with a return carve free space. Inside a cave nearly every beam meets rock
+            # within range; one that does not went out through a gap (in the floor, in a wall) or
+            # into the frame, and the "free" space it carved beyond the gap led drones out of the
+            # course twice.
+            keep = np.isfinite(rng)
+            dirs, rng = dirs[keep], rng[keep]
+            reach = np.minimum(np.where(np.isfinite(rng), rng - 0.4, CARVE_MAX), CARVE_MAX)
+            s = np.arange(VOX, CARVE_MAX, VOX)
+            m = s[None, :] < reach[:, None]
+            origin = pose + R @ self.mount
+            free = origin + (dirs @ R.T)[:, None, :] * s[None, :, None]
+            free = free[m]
+            if len(free):
+                self.map.integrate(free, hits, obs.t)
+        return pose, hits
+
+    def register(self, hits, pose, t):
+        d = np.linalg.norm(hits - pose, axis=1)
+        P = hits[(d > 1.0) & (d < REG_R)]
+        if len(P) < 150 or t < OLD_S:
+            return
+        P = P[:: max(1, len(P) // REG_PTS)]
+        ref = self.map.old_occupied(pose, REG_R + 2.0, t - OLD_S)
+        if len(ref) < 300:
+            return
+        tree = cKDTree(ref)
+        step = np.zeros(3)
+        for it in range(6):
+            dist, j = tree.query(P + step, distance_upper_bound=1.0 if it < 2 else 0.6)
+            ok = np.isfinite(dist)
+            if ok.sum() < 120:
+                return
+            step += np.mean(ref[j[ok]] - (P[ok] + step), axis=0)
+        if ok.mean() < 0.3 or np.linalg.norm(step) > MAX_JUMP:
+            return
+        self.corr += GAIN * step
+
+    # ------------------------------------------------------------------ planning
+    def front_score(self, cum, world):
+        """Path there plus TARGET_W x straight line on: TARGET_W > 1 favours frontiers further toward the target."""
+        return cum + TARGET_W * np.linalg.norm(world - self.target, axis=1)
+
+    def give_up_check(self, pose, t):
+        """Outbound goal not got GIVEUP_GAIN closer to in GIVEUP_S: give it (and its surroundings) up."""
+        if self.goal is None:
+            self.goal_track = None
+            return
+        d = np.linalg.norm(self.goal - pose)
+        if self.goal_track is None or np.linalg.norm(self.goal_track[0] - self.goal) > 1.0:
+            self.goal_track = (self.goal.copy(), d, t)          # a new goal: start its clock
+            return
+        g, best, since = self.goal_track
+        if d < best - GIVEUP_GAIN:
+            self.goal_track = (g, d, t)
+        elif t - since > GIVEUP_S:
+            self.given_up.append(self.goal.copy())
+            if np.linalg.norm(self.goal - self.target) < 1.0:
+                # The target itself: take the frontiers for a while, longer each time it fails again.
+                self.target_blocked_until = t + GIVEUP_TARGET_S * 2 ** self.target_giveups
+                self.target_giveups += 1
+            self.goal, self.goal_track = None, None
+
+    def plan(self, pose, t):
+        self.plan_pose = pose
+        if self.goal is not None and self.mode == "search" and np.linalg.norm(self.goal - pose) < MIN_FRONT:
+            self.reached.append(self.goal.copy())
+        if self.mode == "search" and self.search is None and self.backtrack is None:
+            self.give_up_check(pose, t)
+        if self.plan_in_box(pose, t, 1.0) or self.mode != "search" or self.backtrack is not None:
+            return
+        # Nothing left to go for in the box (every frontier near here reached or given up): look
+        # further out, and failing that forget what was given up -- a goal that failed from one
+        # side may be reachable now from another, and hovering here wins nothing.
+        if self.plan_in_box(pose, t, WIDE_BOX):
+            return
+        self.given_up, self.reached, self.target_blocked_until = [], [], -1.0
+        self.plan_in_box(pose, t, 1.0)
+
+    def plan_in_box(self, pose, t, scale):
+        """Plan in a box of `scale` x the normal size around the drone; False if no goal was found."""
+        half = scale * np.array([PLAN_XY, PLAN_XY, PLAN_Z])
+        sl, lo = self.map.crop(pose, half)
+        L = self.map.L[sl]
+        occ = L >= OCC
+        clear = distance_transform_edt(~occ) * VOX
+        trav = (L < 0) & (clear >= CLEAR)
+        # Ceiling: within 0.8 m the drone is sucked up onto it and cannot move. Rock up to CEIL_SOFT
+        # straight above makes a voxel dear, so the plan keeps low -- dear, not barred: barred, a
+        # drone already up under a ceiling had nowhere left to plan to and hovered there.
+        above = np.zeros_like(occ)
+        for k in range(1, int(round(CEIL_SOFT / VOX)) + 1):
+            above[:, :, :-k] |= occ[:, :, k:]
+        # Floor: in a tall shaft the drone counts as out of the course when no rock is within 30 m
+        # straight up; skimming its floor at 1.5 m (a faster run cut the corner that low) did that.
+        # Rock within FLOOR_SOFT below makes a voxel dear, so the plan keeps some height in open
+        # space; in a low tunnel every voxel is as dear and nothing changes.
+        below = np.zeros_like(occ)
+        for k in range(1, int(round(FLOOR_SOFT / VOX)) + 1):
+            below[:, :, k:] |= occ[:, :, :-k]
+        self.apply_blocks(trav, lo, pose, t)
+        cost = np.where(trav, 1.0 + WALL_W * np.clip(1.5 - clear, 0.0, None) + CEIL_W * above + FLOOR_W * below,
+                        -1.0)
+        start = tuple(np.clip(self.map.index(pose) - lo, 0, np.array(L.shape) - 1))
+        cost[start] = 1.0
+        mcp = MCP_Geometric(cost, fully_connected=True)
+        cum, _ = mcp.find_costs([start])
+        cum = cum * VOX
+
+        if self.mode == "home":
+            goal = self.pick_crumb(cum, lo)
+        elif self.backtrack is not None:
+            goal = self.pick_point(cum, lo, trav, self.backtrack)
+        else:
+            goal = self.pick_frontier(cum, lo, trav, L, t)
+        if goal is None:
+            self.path, self.path_i = [], 0
+            return False
+        steps = mcp.traceback(tuple(goal))
+        # Straighten the 26-neighbour staircase: from each kept point, the furthest later point a
+        # straight line reaches through voxels with SMOOTH_CLEAR of room and no rock close above or
+        # below (Theta*'s line-of-sight idea, applied after the search).
+        ok = trav & (clear >= SMOOTH_CLEAR) & ~above & ~below
+        steps = self.smooth(steps, ok)
+        self.path = [self.map.center(np.array(p) + lo) for p in steps][1:]
+        self.path_i = 0
+        return True
+
+    @staticmethod
+    def line_ok(a, b, ok):
+        a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+        n = int(np.ceil(np.linalg.norm(b - a) * 2)) + 1          # two samples per voxel
+        idx = np.rint(a + (b - a) * np.linspace(0.0, 1.0, n)[:, None]).astype(int)
+        return bool(ok[tuple(idx.T)].all())
+
+    def smooth(self, steps, ok):
+        if len(steps) < 3:
+            return steps
+        out, i, n = [steps[0]], 0, len(steps)
+        while i < n - 1:
+            j = min(n - 1, i + SMOOTH_MAX)
+            while j > i + 1 and not self.line_ok(steps[i], steps[j], ok):
+                j -= 1
+            out.append(steps[j])
+            i = j
+        return out
+
+    def pick_frontier(self, cum, lo, trav, L, t):
+        if self.search is not None or (self.hint_err > 0 and np.allclose(self.target, self.hint)):
+            # A search point, or a hint known to be off: it is a place on the map, not a height --
+            # the hint can be metres above the passage the survivor lies in. Go to the reachable
+            # voxel there that is lowest (the survivor lies on a floor; searched at the hint's
+            # height, a run spent five minutes 8 m above it), within HINT_DZ of the hint's height.
+            idx = np.argwhere(trav & np.isfinite(cum))
+            if len(idx):
+                world = self.map.center(idx + lo)
+                dxy = np.hypot(world[:, 0] - self.target[0], world[:, 1] - self.target[1])
+                near = (dxy < SEARCH_XY_R) & (abs(world[:, 2] - self.target[2]) < HINT_DZ)
+                if near.any():
+                    z = world[near, 2]
+                    k = np.flatnonzero(near)[np.argmin(cum[tuple(idx[near].T)] + LOW_W * (z - z.min()))]
+                    self.goal = world[k]
+                    self.search_miss = 0
+                    return idx[k]
+            if self.search is not None:
+                self.search_miss += 1          # nothing reachable at this search point (yet)
+        tgt = self.map.index(self.target) - lo
+        if (t >= self.target_blocked_until and (tgt >= 0).all() and (tgt < np.array(L.shape)).all()
+                and np.isfinite(cum[tuple(tgt)])):
+            self.goal, self.goal_score = self.target.copy(), cum[tuple(tgt)]
+            return tgt
+        # Frontier: open ground with unknown beside it, sideways only -- straight above and below the
+        # LiDAR never sees (frame shadow, the cone under it), and that is not a way on.
+        side = np.zeros((3, 3, 3), bool)
+        side[1, 1, 1] = side[0, 1, 1] = side[2, 1, 1] = side[1, 0, 1] = side[1, 2, 1] = True
+        front = trav & binary_dilation(L == 0, structure=side)
+        # The faces of the planning box lead on to ground the box does not hold.
+        face = np.zeros_like(trav)
+        face[[0, -1], :, :] = face[:, [0, -1], :] = True
+        front |= trav & face
+        idx = np.argwhere(front & np.isfinite(cum))
+        if len(idx):
+            world = self.map.center(idx + lo)
+            keep = np.linalg.norm(world - self.plan_pose, axis=1) > MIN_FRONT
+            if self.reached:
+                # A frontier we stood at and that stayed a frontier (unknown behind it the LiDAR cannot
+                # reach) is no way on: do not go back for it.
+                d, _ = cKDTree(np.array(self.reached)).query(world)
+                keep &= d > REACHED_R
+            if self.given_up:
+                # Goals we could not get closer to (open on the map, blocked in the air): the whole
+                # neighbourhood, or the next pick is a frontier a metre beside the one that failed.
+                d, _ = cKDTree(np.array(self.given_up)).query(world)
+                keep &= d > GIVEUP_R
+            idx, world = idx[keep], world[keep]
+        if not len(idx):
+            return None
+        score = self.front_score(cum[tuple(idx.T)], world)
+        k = int(np.argmin(score))
+        if self.goal is not None:
+            # Keep the current goal unless the new one is clearly better and the old one is still open ground.
+            gi = self.map.index(self.goal) - lo
+            if ((gi >= 0).all() and (gi < np.array(L.shape)).all() and front[tuple(gi)] and np.isfinite(cum[tuple(gi)])
+                    and np.linalg.norm(self.goal - self.plan_pose) > MIN_FRONT):
+                old = self.front_score(cum[tuple(gi)], self.goal[None])[0]
+                if old <= score[k] + SWITCH_GAIN:
+                    return gi
+        self.goal, self.goal_score = world[k], score[k]
+        return idx[k]
+
+    def apply_blocks(self, trav, lo, pose, t):
+        """Take the balls marked ahead of a stuck drone out of `trav`, except right around the drone
+        itself (a plan has to be able to start where it is)."""
+        self.blocks = [b for b in self.blocks if b[1] > t]
+        if not self.blocks:
+            return
+        r = int(np.ceil(STUCK_BLOCK_R / VOX))
+        g = np.arange(-r, r + 1)
+        off = np.stack(np.meshgrid(g, g, g, indexing="ij"), -1).reshape(-1, 3)
+        off = off[(off ** 2).sum(1) * VOX * VOX <= STUCK_BLOCK_R ** 2]
+        shape = np.array(trav.shape)
+        for c, _ in self.blocks:
+            idx = self.map.index(c) - lo + off
+            idx = idx[((idx >= 0) & (idx < shape)).all(1)]
+            if not len(idx):
+                continue
+            idx = idx[np.linalg.norm(self.map.center(idx + lo) - pose, axis=1) > KEEP_FREE_R]
+            trav[tuple(idx.T)] = False
+
+    def pick_point(self, cum, lo, trav, p):
+        """The reachable voxel nearest p."""
+        idx = np.argwhere(trav & np.isfinite(cum))
+        if not len(idx):
+            return None
+        world = self.map.center(idx + lo)
+        k = int(np.argmin(np.linalg.norm(world - p, axis=1)))
+        self.goal = world[k]
+        return idx[k]
+
+    def backtrack_point(self):
+        """The breadcrumb BACKTRACK_D back along the chain from here."""
+        run = 0.0
+        for i in range(len(self.crumbs) - 1, 0, -1):
+            run += np.linalg.norm(self.crumbs[i] - self.crumbs[i - 1])
+            if run >= BACKTRACK_D:
+                return self.crumbs[i - 1].copy()
+        return self.crumbs[0].copy() if self.crumbs else None
+
+    def area_check(self, pose, t):
+        """Searching and no further than AREA_MOVE in AREA_STALL_S: everything near here is blocked
+        in a way the map does not show. Go back BACKTRACK_D along the breadcrumbs and look again
+        from there; the goals given up here stay given up."""
+        if self.backtrack is not None:
+            if np.linalg.norm(self.backtrack - pose) < 2.5 or t - self.backtrack_since > BACKTRACK_S:
+                self.backtrack, self.area_ref, self.next_plan = None, (t, pose.copy()), t
+            return
+        if self.area_ref is None or np.linalg.norm(pose - self.area_ref[1]) > AREA_MOVE:
+            self.area_ref = (t, pose.copy())
+        elif t - self.area_ref[0] > AREA_STALL_S:
+            if self.goal is not None:
+                self.given_up.append(self.goal.copy())
+            self.backtrack, self.backtrack_since = self.backtrack_point(), t
+            self.goal, self.goal_track, self.next_plan = None, None, t
+            self.area_ref = (t, pose.copy())
+
+    def pick_crumb(self, cum, lo):
+        shape = np.array(cum.shape)
+        for c in self.crumbs:            # oldest first = nearest the entrance along the chain
+            i = self.map.index(c) - lo
+            if (i >= 0).all() and (i < shape).all() and np.isfinite(cum[tuple(i)]):
+                self.goal = c
+                return i
+        return None
+
+    def add_crumb(self, pose):
+        if self.crumbs and np.linalg.norm(pose - self.crumbs[-1]) < CRUMB_STEP:
+            return
+        if len(self.crumbs) > 5:
+            old = np.array(self.crumbs[:-5])
+            d = np.linalg.norm(old - pose, axis=1)
+            j = int(np.argmin(d))
+            if d[j] < CRUMB_LOOP:      # came back to where we were: the excursion in between is a dead end
+                del self.crumbs[j + 1:]
+        self.crumbs.append(pose.copy())
+
+    # ------------------------------------------------------------------ flight
+    def follow(self, pose, hits, obs):
+        # The carrot runs further ahead the faster we may go: steered at 1.5 m, the drone never
+        # flew faster than 1.5 m/s whatever the limit.
+        look = LOOK + max(0.0, self.v_cap - V_MAX)
+        while self.path_i < len(self.path) - 1 and np.linalg.norm(self.path[self.path_i] - pose) < look:
+            self.path_i += 1
+        if not self.path:
+            return np.zeros(3)
+        carrot = self.path[self.path_i]
+        return self.fly_to(carrot, pose, hits, obs)
+
+    def speed_cap(self, rel):
+        """Horizontal speed allowed by the room around: V_MAX with rock within SLOW_CLEAR to the
+        side, up to V_FAST with SLOW_CLEAR..FAST_CLEAR or more. Rock only at about the drone's own
+        height counts -- the floor 1.2 m below is always there."""
+        side = np.abs(rel[:, 2]) < CLEAR_BAND
+        c = np.hypot(rel[side, 0], rel[side, 1]).min() if side.any() else 35.0
+        f = np.clip((c - SLOW_CLEAR) / (FAST_CLEAR - SLOW_CLEAR), 0.0, 1.0)
+        return V_MAX + f * (V_FAST - V_MAX)
+
+    def fly_to(self, p, pose, hits, obs, v_max=None):
+        e = p - pose
+        rel = hits - pose
+        d = np.linalg.norm(rel, axis=1)
+        if v_max is None:
+            v_max = self.v_cap = self.speed_cap(rel) if len(rel) else V_MAX
+        dirn = e / (np.linalg.norm(e) + 1e-6)
+        # Brake for rock inside the tube the drone is about to fly through, not inside a 45 degree
+        # cone: the cone took in the floor and ceiling ahead and braked a clear passage to 1.2 m/s
+        # against a limit of 1.9.
+        along = rel @ dirn
+        off = np.linalg.norm(rel - along[:, None] * dirn, axis=1)
+        ahead = (along > 0) & (off < TUBE_R)
+        r_ahead = along[ahead].min() if ahead.any() else 35.0
+        speed = np.clip(0.6 * (r_ahead - 0.6), 0.3, v_max)
+        # Full speed towards a carrot more than 1 m off, proportional inside that (the path's end).
+        v = e * (speed / max(np.linalg.norm(e), 1.0))
+        close = d < PUSH_R
+        if close.any():
+            push = -(rel[close] / d[close, None]) * (PUSH_R - d[close, None]) / PUSH_R
+            push = push.sum(0)
+            pn = np.linalg.norm(push)
+            if pn > 0.8:
+                push *= 0.8 / pn
+            v += push
+        if self.rock_above(pose):
+            v[2] = min(v[2], -0.4)          # out from under the ceiling before it sucks the drone up
+        if np.isfinite(obs.range_down) and obs.range_down < 0.9:
+            v[2] = max(v[2], 0.4)
+        vxy = np.hypot(v[0], v[1])
+        if vxy > v_max:
+            v[:2] *= v_max / vxy
+        v[2] = np.clip(v[2], -VZ_MAX, VZ_MAX)
+        return v
+
+    def rock_above(self, pose):
+        """Mapped rock within CEIL_FLY straight above (the LiDAR cannot see up there now, but did
+        when the drone was further off)."""
+        i = self.map.index(pose)
+        for k in range(1, int(round(CEIL_FLY / VOX)) + 1):
+            j = i + np.array([0, 0, k])
+            if (j >= 0).all() and (j < np.array(self.map.L.shape)).all() and self.map.L[tuple(j)] >= OCC:
+                return True
+        return False
+
+    def check_stuck(self, pose, v, t):
+        # Commands near rock are slowed to 0.3 m/s, so "stuck" has to count commands that slow too.
+        if self.stuck_ref is None or np.linalg.norm(v) < 0.25:
+            self.stuck_ref = (t, pose.copy())
+            return
+        t0, p0 = self.stuck_ref
+        if np.linalg.norm(pose - p0) > 0.4:
+            self.stuck_ref = (t, pose.copy())
+        elif t - t0 > STUCK_S:
+            # Blocked where the map says open (unseen ceiling, ceiling suction, a gap narrower than it
+            # looks): mark a ball ahead as rock -- one voxel only, and the next plan slips through
+            # the voxel beside it -- and back off.
+            # Kept apart from the map and for STUCK_BLOCK_S only: written into the map for good, a few
+            # of these sealed the one way down out of a chamber and the drone hovered there to the end.
+            ahead = pose + 0.8 * v / np.linalg.norm(v)
+            self.blocks.append((ahead, t + STUCK_BLOCK_S))
+            # Down hard: the usual reason for "commanded but not moving" up in a passage is ceiling
+            # suction, and a weak descent does not break it.
+            # Hard down only with room below (rangefinder) -- fired over a floor it drove the drone
+            # into it -- or with mapped rock just above.
+            room = np.isfinite(self._range_down) and self._range_down > ESCAPE_ROOM
+            vz = -ESCAPE_VZ if room or self.rock_above(pose) else -0.2
+            self.backoff_v = -0.5 * v / np.linalg.norm(v) + np.array([0.0, 0.0, vz])
+            self.backoff_until = t + ESCAPE_S
+            self.next_plan = t
+            self.stuck_ref = (t, pose.copy())
+
+    def face(self, v, toward=None):
+        if toward is not None:
+            if np.hypot(toward[0], toward[1]) < 0.3:
+                return 0.0
+            self.heading = np.arctan2(toward[1], toward[0])
+        elif np.hypot(v[0], v[1]) >= 0.3:
+            # Every radian turned adds to the heading drift, and the heading drift is most of the
+            # position drift: re-aim the nose only when the way on has swung by more than TURN_DEADBAND.
+            d = np.arctan2(v[1], v[0])
+            if self.heading is None or abs(wrap(d - self.heading)) > TURN_DEADBAND:
+                self.heading = d
+        if self.heading is None:
+            return 0.0
+        return float(np.clip(1.0 * wrap(self.heading - self._yaw), -YAW_RATE_MAX, YAW_RATE_MAX))
+
+    def search_points(self, pose):
+        """Rings around the hint, nearest first then each next nearest: where to look when the
+        hint shows nothing (the pose has drifted, or the hint itself is off)."""
+        pts = [self.hint + r * np.array([np.cos(a), np.sin(a), 0.0])
+               for r, n in SEARCH_RINGS for a in np.linspace(0, 2 * np.pi, n, endpoint=False)]
+        order, here, left = [], pose, list(range(len(pts)))
+        while left:
+            k = min(left, key=lambda j: np.linalg.norm(pts[j] - here))
+            order.append(pts[k])
+            here = pts[k]
+            left.remove(k)
+        return order
+
+    # ------------------------------------------------------------------ main
+    def step(self, obs):
+        self.tick += 1
+        if obs.landed:
+            return Command()
+        self._yaw = obs.yaw
+        self._range_down = obs.range_down
+        t = obs.t
+        pose, hits = self.sense(obs)
+        R = body_rotation(obs.roll, obs.pitch, obs.yaw)
+
+        seen = [pose + R @ np.asarray(d.rel_pos, dtype=float) for d in obs.detections if d.type == "survivor"]
+        if seen and self.mode in ("entrance", "search"):
+            self.target = seen[0]          # the detector is closer to the truth than the hint
+
+        if self.mode == "entrance":
+            v = self.fly_to(self.entrance, pose, hits, obs)
+            if np.linalg.norm(self.entrance - pose) < 1.5:
+                self.mode, self.next_plan = "search", t
+                self.crumbs.append(pose.copy())
+            return self.out(v, pose, t)
+
+        if self.mode == "search":
+            self.add_crumb(pose)
+            if seen and np.linalg.norm(seen[0] - pose) < RESCUE_R:
+                self.hold_since = self.hold_since or t
+                if t - self.hold_since > HOLD_S:
+                    self.mode, self.next_plan, self.goal = "home", t, None
+                return Command(vel=np.zeros(3), yaw_rate=self.face(None, seen[0] - pose))
+            if seen and np.linalg.norm(seen[0] - pose) < 6.0:
+                # In sight and close: go straight in, stopping short of it.
+                e = seen[0] - pose
+                v = self.fly_to(seen[0] - 1.5 * e / np.linalg.norm(e), pose, hits, obs, v_max=0.8)
+                cmd = self.out(v, pose, t)
+                cmd.yaw_rate = self.face(None, e)
+                return cmd
+            at_hint = (np.hypot(*(self.hint - pose)[:2]) < SEARCH_XY_R and abs(self.hint[2] - pose[2]) < HINT_DZ
+                       if self.hint_err > 0 else np.linalg.norm(self.hint - pose) < 1.5)
+            if not seen and self.search is None and at_hint:
+                # At the hint and nothing in view: search around it, turning to sweep the detector.
+                self.search = self.search_points(pose)
+                self.target, self.search_since, self.next_plan, self.goal = self.search.pop(0), t, t, None
+            elif not seen and self.search is not None and self.search_since is not None and (
+                    np.hypot(*(self.target - pose)[:2]) < 2.5 or t - self.search_since > SEARCH_POINT_S
+                    or self.search_miss >= SEARCH_MISS_PLANS):
+                self.search_miss = 0
+                if not self.search:
+                    self.search = self.search_points(pose)
+                self.target, self.search_since, self.next_plan, self.goal = self.search.pop(0), t, t, None
+            if seen:
+                self.search_since = None       # in view: the approach above takes over
+                self.backtrack, self.area_ref = None, None
+            else:
+                self.area_check(pose, t)
+            near_target = np.linalg.norm(self.target - pose) < 8.0 and self.search is None
+        else:
+            near_target = False
+
+        if self.mode == "home":
+            if obs.gps is not None and np.linalg.norm((pose - self.entrance)[:2]) < 8.0:
+                self.mode = "land"
+            elif self.crumbs and np.linalg.norm(self.crumbs[0] - pose) < 1.5:
+                self.mode = "land"
+            else:
+                while len(self.crumbs) > 1 and np.linalg.norm(self.crumbs[-1] - pose) < CRUMB_STEP:
+                    self.crumbs.pop()
+
+        if self.mode == "land":
+            # Land on the SLAM pose, not on GPS: GPS wanders ~1 m and slowly, and a landing aimed
+            # within 0.8 m on it once touched down outside the 3 m home radius. Out here the pose is
+            # held to the map made right after take-off, when the odometry had not drifted yet.
+            # Down under our own control, holding over the base; the land command only for the last
+            # half metre. Handed the whole descent from 1.7 m, a drone drifted 2.6 m in the gusts and
+            # touched down outside the home radius.
+            e = self.base - pose
+            dxy = np.hypot(e[0], e[1])
+            low = np.isfinite(obs.range_down) and obs.range_down < LAND_AGL
+            if dxy < LAND_XY and low and np.linalg.norm(obs.vel) < 0.2:
+                return Command(land=True)
+            if dxy < LAND_XY:
+                v = np.array([0.8 * e[0], 0.8 * e[1], 0.0 if low else -0.4])
+                return Command(vel=v, yaw_rate=0.0)
+            v = self.fly_to(np.array([self.base[0], self.base[1], pose[2]]), pose, hits, obs,
+                            v_max=1.2 if dxy > 3.0 else 0.5)
+            return self.out(v, pose, t)
+
+        if t >= self.next_plan:
+            self.plan(pose, t)
+            self.next_plan = t + REPLAN_S
+        if t < self.backoff_until:
+            v = self.backoff_v.copy()
+            if np.isfinite(obs.range_down) and obs.range_down < 1.0:
+                v[2] = max(v[2], 0.0)          # backing off is no reason to hit the floor
+            return Command(vel=v, yaw_rate=0.0)
+        v = self.follow(pose, hits, obs)
+        if not self.path:
+            v = np.zeros(3)
+            if self.mode == "home" and self.crumbs:
+                v = self.fly_to(self.crumbs[-1], pose, hits, obs, v_max=0.8)
+            elif self.rock_above(pose):
+                v[2] = -0.4                 # nowhere to go: at least not up under the ceiling
+        self.check_stuck(pose, v, t)
+        cmd = self.out(v, pose, t)
+        if near_target:
+            cmd.yaw_rate = self.face(None, self.target - pose)
+        elif self.mode == "search" and self.search is not None:
+            cmd.yaw_rate = SEARCH_YAW_RATE
+        return cmd
+
+    def out(self, v, pose, t):
+        self.last_v, self._pose = v, pose
+        return Command(vel=v, yaw_rate=self.face(v))
+
+    def debug(self):
+        pose = getattr(self, "_pose", self.base)
+        t = self.tick / 10.0
+        if t - self.map_pts_t > 2.0:
+            self.map_pts = self.map.occupied_near(pose, np.array([30.0, 30.0, 12.0]), 3000).round(2).tolist()
+            self.map_pts_t = t
+        return {
+            "path": [p.round(2).tolist() for p in self.path[self.path_i:]],
+            "goal": None if self.goal is None else np.round(self.goal, 2).tolist(),
+            "mode": f"{self.mode}{'-backtrack' if self.backtrack is not None else ''} "
+                    f"corr={np.round(self.corr, 1).tolist()} crumbs={len(self.crumbs)}",
+            "map": self.map_pts,
+        }
+
+
+Agent = SlamAgent

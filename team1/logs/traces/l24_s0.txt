@@ -1,0 +1,70 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+agent base [0.  0.  1.5] sim base [0.  0.  1.5] entrance [13.6  0.1  1.6]
+t= 395.0 st=flying mode=home true=[23.7, -2.48, 7.08] truth-base=23.83 gps=None odom+corr=[24.12, -2.89, 7.1] rd=7.16 land=False
+t= 395.5 st=flying mode=home true=[22.82, -2.07, 6.53] truth-base=22.91 gps=None odom+corr=[23.17, -2.5, 6.58] rd=6.45 land=False
+t= 396.0 st=flying mode=home true=[22.13, -1.63, 6.03] truth-base=22.19 gps=None odom+corr=[22.46, -2.05, 6.1] rd=5.99 land=False
+t= 396.5 st=flying mode=home true=[21.45, -1.12, 5.63] truth-base=21.48 gps=None odom+corr=[21.77, -1.53, 5.69] rd=5.58 land=False
+t= 397.0 st=flying mode=home true=[20.68, -0.41, 5.3] truth-base=20.69 gps=None odom+corr=[21.01, -0.88, 5.39] rd=5.33 land=False
+t= 397.5 st=flying mode=home true=[19.65, 0.33, 5.1] truth-base=19.65 gps=None odom+corr=[19.99, -0.19, 5.16] rd=5.08 land=False
+t= 398.0 st=flying mode=home true=[18.54, 1.04, 4.99] truth-base=18.57 gps=None odom+corr=[18.82, 0.5, 5.08] rd=4.99 land=False
+t= 398.5 st=flying mode=home true=[17.4, 1.57, 4.86] truth-base=17.47 gps=None odom+corr=[17.68, 1.08, 4.97] rd=4.90 land=False
+t= 399.0 st=flying mode=home true=[16.22, 1.84, 4.65] truth-base=16.32 gps=None odom+corr=[16.48, 1.4, 4.78] rd=4.47 land=False
+t= 399.5 st=flying mode=home true=[15.05, 1.96, 4.3] truth-base=15.18 gps=None odom+corr=[15.27, 1.54, 4.5] rd=4.43 land=False
+t= 400.0 st=flying mode=home true=[14.01, 1.73, 3.8] truth-base=14.12 gps=None odom+corr=[14.2, 1.39, 3.98] rd=3.85 land=False
+t= 400.5 st=flying mode=home true=[13.19, 1.44, 3.25] truth-base=13.27 gps=None odom+corr=[13.32, 1.12, 3.42] rd=3.31 land=False
+t= 401.0 st=flying mode=home true=[12.7, 1.16, 2.72] truth-base=12.76 gps=None odom+corr=[12.8, 0.89, 2.9] rd=2.77 land=False
+t= 401.5 st=flying mode=land true=[12.24, 0.9, 2.49] truth-base=12.27 gps=None odom+corr=[12.41, 0.6, 2.62] rd=2.59 land=False
+t= 402.0 st=flying mode=land true=[11.32, 0.91, 2.44] truth-base=11.36 gps=None odom+corr=[11.58, 0.6, 2.59] rd=2.41 land=False
+t= 402.5 st=flying mode=land true=[10.32, 0.91, 2.46] truth-base=10.36 gps=[9.39, 0.8, 1.79] odom+corr=[10.58, 0.55, 2.6] rd=2.46 land=False
+t= 403.0 st=flying mode=land true=[9.3, 0.86, 2.47] truth-base=9.34 gps=[8.21, 0.58, 1.26] odom+corr=[9.59, 0.54, 2.61] rd=2.47 land=False
+t= 403.5 st=flying mode=land true=[8.25, 0.8, 2.42] truth-base=8.29 gps=[6.86, 0.54, 1.19] odom+corr=[8.55, 0.45, 2.58] rd=2.48 land=False
+t= 404.0 st=flying mode=land true=[7.26, 0.91, 2.39] truth-base=7.32 gps=[5.89, 0.68, 1.3] odom+corr=[7.52, 0.52, 2.5] rd=2.40 land=False
+t= 404.5 st=flying mode=land true=[6.27, 1.06, 2.4] truth-base=6.36 gps=[5.06, 0.71, 1.33] odom+corr=[6.55, 0.66, 2.51] rd=2.43 land=False
+t= 405.0 st=flying mode=land true=[5.2, 1.13, 2.42] truth-base=5.32 gps=[4.15, 0.83, 1.02] odom+corr=[5.52, 0.75, 2.51] rd=2.38 land=False
+t= 405.5 st=flying mode=land true=[4.17, 1.11, 2.51] truth-base=4.32 gps=[3.23, 0.36, 1.12] odom+corr=[4.48, 0.72, 2.58] rd=2.53 land=False
+t= 406.0 st=flying mode=land true=[3.2, 0.95, 2.59] truth-base=3.34 gps=[2.34, 0.35, 0.89] odom+corr=[3.5, 0.58, 2.57] rd=2.62 land=False
+t= 406.5 st=flying mode=land true=[2.32, 0.76, 2.62] truth-base=2.44 gps=[1.03, 0.12, 0.75] odom+corr=[2.67, 0.39, 2.54] rd=2.63 land=False
+t= 407.0 st=flying mode=land true=[1.5, 0.64, 2.71] truth-base=1.63 gps=[0.1, 0.18, 0.75] odom+corr=[1.82, 0.27, 2.58] rd=2.70 land=False
+t= 407.5 st=flying mode=land true=[0.86, 0.48, 2.7] truth-base=0.99 gps=[-0.69, 0.28, 0.79] odom+corr=[1.18, 0.15, 2.56] rd=2.78 land=False
+t= 408.0 st=flying mode=land true=[0.46, 0.31, 2.63] truth-base=0.55 gps=[-1.26, 0.05, 0.58] odom+corr=[0.75, -0.0, 2.47] rd=2.69 land=False
+t= 408.5 st=flying mode=land true=[0.28, 0.19, 2.58] truth-base=0.33 gps=[-1.51, -0.47, 0.19] odom+corr=[0.55, -0.11, 2.39] rd=2.60 land=False
+t= 409.0 st=flying mode=land true=[0.33, 0.17, 2.59] truth-base=0.37 gps=[-1.73, -0.41, 0.03] odom+corr=[0.58, -0.12, 2.37] rd=2.56 land=False
+t= 409.5 st=flying mode=land true=[0.31, 0.18, 2.56] truth-base=0.36 gps=[-1.54, -0.48, 0.53] odom+corr=[0.59, -0.09, 2.35] rd=2.54 land=False
+t= 410.0 st=flying mode=land true=[0.22, 0.31, 2.47] truth-base=0.38 gps=[-1.62, -0.29, 0.28] odom+corr=[0.48, 0.03, 2.29] rd=2.56 land=False
+t= 410.5 st=flying mode=land true=[0.24, 0.44, 2.1] truth-base=0.50 gps=[-1.56, -0.13, 0.79] odom+corr=[0.48, 0.16, 1.97] rd=2.17 land=False
+t= 411.0 st=flying mode=land true=[0.27, 0.48, 1.92] truth-base=0.55 gps=[-1.56, -0.01, 0.06] odom+corr=[0.51, 0.24, 1.72] rd=1.90 land=False
+t= 411.5 st=flying mode=land true=[0.31, 0.43, 2.0] truth-base=0.52 gps=[-1.32, -0.08, 0.25] odom+corr=[0.53, 0.19, 1.75] rd=2.11 land=False
+t= 412.0 st=flying mode=land true=[0.73, 0.48, 2.15] truth-base=0.87 gps=[-1.22, -0.01, 0.88] odom+corr=[0.9, 0.25, 1.9] rd=2.08 land=False
+t= 412.5 st=flying mode=land true=[1.14, 0.49, 2.28] truth-base=1.25 gps=[-0.69, -0.02, 1.21] odom+corr=[1.36, 0.32, 2.01] rd=2.23 land=False
+t= 413.0 st=flying mode=land true=[1.32, 0.51, 2.33] truth-base=1.41 gps=[-0.36, -0.13, 1.91] odom+corr=[1.58, 0.36, 2.1] rd=2.32 land=False
+t= 413.5 st=flying mode=land true=[1.4, 0.6, 2.06] truth-base=1.53 gps=[-0.11, -0.1, 1.33] odom+corr=[1.65, 0.46, 1.91] rd=2.17 land=False
+t= 414.0 st=flying mode=land true=[1.55, 0.6, 1.62] truth-base=1.67 gps=[0.05, 0.16, 1.02] odom+corr=[1.77, 0.51, 1.5] rd=1.73 land=False
+t= 414.5 st=flying mode=land true=[1.41, 0.54, 1.39] truth-base=1.51 gps=[0.06, 0.17, 1.16] odom+corr=[1.75, 0.45, 1.2] rd=1.43 land=False
+t= 415.0 st=flying mode=land true=[0.92, 0.42, 1.28] truth-base=1.01 gps=[-0.74, 0.34, 0.59] odom+corr=[1.28, 0.34, 1.07] rd=1.29 land=False
+t= 415.5 st=flying mode=land true=[0.54, 0.21, 1.22] truth-base=0.58 gps=[-1.39, 0.08, 0.15] odom+corr=[0.86, 0.09, 1.0] rd=1.27 land=False
+t= 416.0 st=flying mode=land true=[0.46, 0.16, 1.16] truth-base=0.49 gps=[-1.46, -0.0, -0.02] odom+corr=[0.76, -0.0, 0.93] rd=1.16 land=False
+t= 416.5 st=flying mode=land true=[0.44, 0.19, 1.1] truth-base=0.48 gps=[-1.59, 0.11, 0.29] odom+corr=[0.75, 0.02, 0.88] rd=1.11 land=False
+t= 417.0 st=flying mode=land true=[0.43, 0.34, 0.98] truth-base=0.55 gps=[-1.73, 0.32, 0.49] odom+corr=[0.71, 0.17, 0.77] rd=0.99 land=False
+t= 417.5 st=flying mode=land true=[0.63, 0.44, 0.9] truth-base=0.77 gps=[-1.56, 0.66, 0.73] odom+corr=[0.88, 0.31, 0.69] rd=0.89 land=False
+t= 418.0 st=flying mode=land true=[0.91, 0.52, 0.98] truth-base=1.05 gps=[-1.25, 0.76, 0.95] odom+corr=[1.12, 0.4, 0.73] rd=0.96 land=False
+t= 418.5 st=flying mode=land true=[1.21, 0.46, 0.98] truth-base=1.30 gps=[-0.63, 0.53, 0.42] odom+corr=[1.45, 0.4, 0.75] rd=0.95 land=False
+t= 419.0 st=flying mode=land true=[1.49, 0.25, 1.03] truth-base=1.52 gps=[-0.38, 0.29, 0.7] odom+corr=[1.75, 0.24, 0.79] rd=1.02 land=False
+t= 419.5 st=flying mode=land true=[1.88, 0.21, 1.02] truth-base=1.89 gps=[-0.12, 0.44, 0.13] odom+corr=[2.12, 0.18, 0.78] rd=1.07 land=False
+t= 420.0 st=flying mode=land true=[2.03, 0.23, 0.91] truth-base=2.04 gps=[0.53, 0.76, 0.2] odom+corr=[2.37, 0.22, 0.73] rd=0.99 land=False
+t= 420.5 st=flying mode=land true=[1.78, -0.05, 0.64] truth-base=1.78 gps=[0.19, 0.59, -0.15] odom+corr=[2.16, 0.0, 0.48] rd=0.72 land=False
+t= 421.0 st=flying mode=land true=[1.77, -0.26, 0.53] truth-base=1.79 gps=[-0.04, 0.49, -0.82] odom+corr=[2.14, -0.28, 0.3] rd=0.53 land=False
+t= 421.5 st=flying mode=land true=[1.73, -0.37, 0.78] truth-base=1.77 gps=[-0.24, 0.63, -0.34] odom+corr=[2.08, -0.39, 0.51] rd=0.75 land=False
+t= 422.0 st=flying mode=land true=[1.73, -0.44, 0.62] truth-base=1.78 gps=[0.02, 0.58, -1.21] odom+corr=[2.07, -0.52, 0.47] rd=0.71 land=False
+t= 422.5 st=landing mode=land true=[1.7, -0.8, 0.1] truth-base=1.88 gps=[-0.06, 0.45, -1.7] odom+corr=[2.08, -0.76, -0.07] rd=0.12 land=True
+t= 422.8 st=landing mode=land true=[1.51, -1.34, 0.09] truth-base=2.01 gps=[-0.41, 0.09, -1.81] odom+corr=[1.96, -1.27, -0.08] rd=0.13 land=True
+t= 422.9 st=landing mode=land true=[1.43, -1.48, 0.09] truth-base=2.06 gps=[-0.41, -0.11, -1.48] odom+corr=[1.9, -1.44, -0.08] rd=0.04 land=True
+t= 423.4 st=landing mode=land true=[1.42, -1.88, 0.09] truth-base=2.36 gps=[-0.79, -0.89, -1.49] odom+corr=[1.73, -1.9, -0.04] rd=inf land=False
+t= 423.9 st=landing mode=land true=[1.78, -2.63, 0.09] truth-base=3.17 gps=[-0.01, -1.27, -1.34] odom+corr=[2.12, -2.55, -0.05] rd=0.08 land=False
+t= 424.4 st=landing mode=land true=[1.82, -3.42, 0.17] truth-base=3.87 gps=[-0.01, -2.2, -0.94] odom+corr=[2.14, -3.34, 0.06] rd=0.14 land=False
+t= 424.9 st=landing mode=land true=[1.77, -3.93, 0.28] truth-base=4.31 gps=[0.16, -2.59, -1.56] odom+corr=[2.18, -3.97, 0.15] rd=0.30 land=False
+t= 425.4 st=landing mode=land true=[1.53, -4.09, 0.34] truth-base=4.37 gps=[-0.14, -2.22, -1.21] odom+corr=[1.91, -4.07, 0.19] rd=0.40 land=False
+t= 425.9 st=landing mode=land true=[1.52, -4.6, 0.18] truth-base=4.85 gps=[0.2, -2.97, -1.21] odom+corr=[1.94, -4.59, 0.04] rd=0.23 land=False
+t= 426.4 st=landing mode=land true=[1.22, -4.25, 0.13] truth-base=4.42 gps=[-0.08, -2.95, -1.4] odom+corr=[1.66, -4.43, -0.06] rd=0.11 land=False
+t= 426.9 st=landing mode=land true=[1.12, -3.49, 0.21] truth-base=3.66 gps=[-0.32, -2.02, -1.77] odom+corr=[1.43, -3.73, 0.12] rd=0.26 land=False
+False landed

@@ -1,0 +1,19 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, -0.0, 1.5] pose_err=0.0 goal=None entrance corr=[0.0, 0.0, 0.0] crumbs=0
+t=   60 wall=   73s true=[88.2, -4.1, 3.7] pose_err=0.43 goal=[90.75, -4.25, 4.25] search corr=[0.0, 0.0, 0.0] crumbs=43
+t=  120 wall=  143s true=[121.0, -122.4, 5.5] pose_err=0.79 goal=[122.75, -129.25, 7.75] search corr=[0.0, 0.0, 0.0] crumbs=106
+t=  180 wall=  216s true=[148.2, -177.7, 15.9] pose_err=1.38 goal=[151.25, -175.25, 16.75] search corr=[0.0, 0.0, 0.0] crumbs=154
+t=  240 wall=  287s true=[148.3, -189.3, 24.4] pose_err=1.54 goal=[149.53, -177.36, 15.49] home corr=[0.3, 0.0, 0.1] crumbs=174
+t=  300 wall=  360s true=[108.1, -95.7, 5.1] pose_err=0.68 goal=[101.39, -71.69, 6.23] home corr=[1.2, 0.2, -0.1] crumbs=174
+t=  360 wall=  431s true=[44.2, 0.2, 4.8] pose_err=0.57 goal=[20.51, -3.4, 4.25] home corr=[2.6, 1.1, -0.4] crumbs=174
+t=  420 wall=  494s true=[1.1, -0.6, 0.8] pose_err=0.34 goal=[12.13, 0.0, 1.66] land corr=[2.4, 2.4, -0.8] crumbs=174
+t=  480 wall=  552s true=[-0.2, -0.8, 1.7] pose_err=0.64 goal=[12.13, 0.0, 1.66] land corr=[2.7, 2.3, -0.8] crumbs=174
+t=  540 wall=  593s true=[-0.9, 0.3, 0.2] pose_err=1.73 goal=[12.13, 0.0, 1.66] land corr=[2.7, 2.3, -0.7] crumbs=174
+t=  600 wall=  621s true=[-0.5, -1.1, 1.8] pose_err=1.99 goal=[12.13, 0.0, 1.66] land corr=[2.8, 2.4, -0.7] crumbs=174
+t=  660 wall=  649s true=[-1.0, -0.2, 0.7] pose_err=0.53 goal=[12.13, 0.0, 1.66] land corr=[3.1, 2.5, -0.8] crumbs=174
+t=  720 wall=  677s true=[-0.3, -1.1, 0.5] pose_err=1.12 goal=[12.13, 0.0, 1.66] land corr=[3.2, 2.6, -0.8] crumbs=174
+t=  780 wall=  704s true=[-1.1, -0.3, 1.0] pose_err=1.64 goal=[12.13, 0.0, 1.66] land corr=[3.5, 2.6, -0.7] crumbs=174
+t=  840 wall=  733s true=[1.8, -2.0, 0.9] pose_err=2.8 goal=[12.13, 0.0, 1.66] land corr=[3.5, 2.6, -0.8] crumbs=174
+t=  900 wall=  762s true=[-1.5, -2.3, 0.4] pose_err=2.66 goal=[12.13, 0.0, 1.66] land corr=[3.8, 2.7, -0.8] crumbs=174
+{"success": false, "lap_time_s": null, "rescued_at_s": {"0": 217.3}, "crashed": [], "crash_cause": {}, "collisions": [46], "worst_hit_ms": [1.78], "out_of_course": [], "battery_dead": [], "final_drift_m": [3.32], "time_s": 901.4, "battery_end": 0.185, "battery_min": 0.185}

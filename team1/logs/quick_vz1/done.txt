@@ -1,0 +1,5 @@
+te20 seed3 {"success": true, "lap_time_s": 384.9, "rescued_at_s": {"0": 208.1}, "crashed": [], "crash_cause": {}, "collisions": [1], "worst_hit_ms": [0.48], "out_of_course": [], "battery_dead": [], "final_drift_m": [3.49], "time_s": 384.9}
+te0 seed8 {"success": true, "lap_time_s": 391.2, "rescued_at_s": {"0": 205.2}, "crashed": [], "crash_cause": {}, "collisions": [1], "worst_hit_ms": [0.62], "out_of_course": [], "battery_dead": [], "final_drift_m": [1.07], "time_s": 391.2}
+te20 seed4 {"success": true, "lap_time_s": 412.2, "rescued_at_s": {"0": 220.3}, "crashed": [], "crash_cause": {}, "collisions": [1], "worst_hit_ms": [0.66], "out_of_course": [], "battery_dead": [], "final_drift_m": [3.76], "time_s": 412.2}
+te20 seed1 {"success": true, "lap_time_s": 431.2, "rescued_at_s": {"0": 252.2}, "crashed": [], "crash_cause": {}, "collisions": [1], "worst_hit_ms": [0.71], "out_of_course": [], "battery_dead": [], "final_drift_m": [2.1], "time_s": 431.2}
+ALL DONE Mon Nov 30 09:23:37     2026

@@ -1,0 +1,17 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, -0.0, 1.5] pose_err=0.0 goal=None entrance corr=[0.0, 0.0, 0.0] crumbs=0
+t=   60 wall=   67s true=[80.3, -5.6, 5.3] pose_err=0.33 goal=[82.75, -7.25, 2.75] search corr=[0.0, 0.0, 0.0] crumbs=40
+t=  120 wall=  133s true=[120.0, -111.9, 3.0] pose_err=0.19 goal=[121.75, -127.75, 5.25] search corr=[0.0, 0.0, 0.0] crumbs=103
+t=  180 wall=  201s true=[105.9, -150.5, 7.2] pose_err=0.24 goal=[103.75, -154.25, 6.75] search corr=[0.0, 0.0, 0.0] crumbs=139
+t=  240 wall=  268s true=[124.5, -202.3, 13.4] pose_err=1.16 goal=[125.75, -201.25, 15.25] search corr=[0.2, 0.0, 0.0] crumbs=177
+t=  300 wall=  336s true=[129.2, -204.7, 21.9] pose_err=1.06 goal=[132.75, -204.75, 21.75] search corr=[-0.0, -0.2, -0.2] crumbs=189
+t=  360 wall=  406s true=[120.0, -202.1, 11.2] pose_err=1.33 goal=[120.25, -203.25, 8.75] search corr=[0.4, -0.1, -0.1] crumbs=182
+t=  420 wall=  479s true=[113.8, -201.9, 6.7] pose_err=1.36 goal=[114.75, -199.75, 8.75] search corr=[0.5, -0.2, -0.3] crumbs=168
+t=  480 wall=  553s true=[111.2, -202.1, 5.7] pose_err=1.28 goal=[127.75, -206.75, 3.75] search corr=[0.5, 0.1, -0.3] crumbs=173
+t=  540 wall=  626s true=[123.9, -199.8, 12.4] pose_err=1.47 goal=[120.75, -202.75, 15.25] search corr=[0.5, 0.3, -0.3] crumbs=186
+t=  600 wall=  703s true=[148.8, -230.7, 24.6] pose_err=2.08 goal=[146.75, -233.75, 22.25] search corr=[0.1, 0.6, -0.5] crumbs=226
+t=  660 wall=  774s true=[102.7, -168.2, 5.8] pose_err=0.64 goal=[123.18, -145.11, 4.7] home corr=[1.0, 0.6, -0.1] crumbs=228
+t=  720 wall=  846s true=[101.0, -64.1, 5.1] pose_err=0.7 goal=[99.42, -42.72, 7.34] home corr=[3.0, 0.7, 0.1] crumbs=228
+t=  780 wall=  918s true=[16.4, 1.6, 4.8] pose_err=0.52 goal=[12.18, 0.1, 1.57] home corr=[4.9, 3.2, -0.1] crumbs=228
+{"success": true, "lap_time_s": 799.6, "rescued_at_s": {"0": 604.8}, "crashed": [], "crash_cause": {}, "collisions": [3], "worst_hit_ms": [0.93], "out_of_course": [], "battery_dead": [], "final_drift_m": [6.07], "time_s": 799.6, "battery_end": 0.251, "battery_min": 0.251}

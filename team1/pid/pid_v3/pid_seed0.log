@@ -1,0 +1,65 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=  30s score=None
+t=  60s score=None
+t=  90s score=None
+t= 120s score=None
+t= 150s score=None
+t= 180s score=None
+t= 210s score=None
+t= 240s score=None
+t= 270s score=None
+t= 300s score=None
+t= 330s score=None
+t= 360s score=None
+t= 390s score=None
+t= 420s score=None
+t= 450s score=None
+t= 480s score=None
+t= 510s score=None
+t= 540s score=None
+t= 570s score=None
+t= 600s score=None
+t= 630s score=None
+t= 660s score=None
+t= 690s score=None
+t= 720s score=None
+t= 750s score=None
+t= 780s score=None
+{
+ "mission": "rescue",
+ "difficulty": "\ud558",
+ "score": 795.7,
+ "lap_time_s": 795.7,
+ "success": true,
+ "rescued_at_s": {
+  "0": 296.3
+ },
+ "laps_s": {
+  "0": 795.7
+ },
+ "artifacts_found": 1,
+ "artifacts_total": 1,
+ "returned": [
+  0
+ ],
+ "crashed": [],
+ "crash_cause": {},
+ "collisions": [
+  2
+ ],
+ "worst_hit_ms": [
+  1.67
+ ],
+ "out_of_course": [],
+ "battery_dead": [],
+ "coverage": 0.073,
+ "final_drift_m": [
+  1.22
+ ],
+ "distance_m": [
+  944.2
+ ],
+ "time_s": 795.7
+}
+recorded C:\work\pid_v3\pid_seed0.json

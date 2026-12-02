@@ -1,0 +1,22 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, -0.0, 1.5] pose_err=0.0 goal=None entrance corr=[0.0, 0.0, 0.0] crumbs=0
+t=   60 wall=   74s true=[74.9, -2.4, 4.3] pose_err=0.53 goal=[77.75, -4.75, 7.75] search corr=[0.0, 0.0, 0.0] crumbs=35
+t=  120 wall=  138s true=[101.5, -68.0, 7.0] pose_err=1.38 goal=[99.25, -83.75, 7.25] search corr=[0.0, 0.0, 0.0] crumbs=79
+t=  180 wall=  201s true=[124.6, -138.8, 6.2] pose_err=2.25 goal=[130.25, -152.25, 6.75] search corr=[0.0, 0.0, 0.0] crumbs=123
+t=  240 wall=  269s true=[151.7, -180.8, 20.0] pose_err=3.14 goal=[154.25, -198.25, 22.75] search corr=[0.0, 0.0, 0.0] crumbs=160
+t=  300 wall=  331s true=[155.2, -213.6, 23.2] pose_err=3.42 goal=[153.25, -214.75, 22.75] search corr=[-0.0, -0.0, -0.1] crumbs=182
+t=  360 wall=  402s true=[151.9, -209.1, 24.4] pose_err=3.38 goal=[151.25, -206.75, 27.25] search corr=[0.2, -0.2, -0.1] crumbs=177
+t=  420 wall=  468s true=[149.9, -230.8, 25.5] pose_err=3.32 goal=[146.25, -231.75, 28.75] search corr=[-0.7, -0.1, -0.0] crumbs=195
+t=  480 wall=  539s true=[150.6, -221.8, 28.4] pose_err=3.66 goal=[153.25, -212.25, 21.25] search corr=[-0.5, -0.2, 0.1] crumbs=191
+t=  540 wall=  611s true=[150.7, -229.9, 28.9] pose_err=3.28 goal=[151.75, -240.25, 24.75] search corr=[-0.5, -0.1, 0.1] crumbs=203
+t=  600 wall=  683s true=[149.0, -212.2, 27.7] pose_err=3.75 goal=[148.75, -217.75, 32.25] search corr=[0.0, -0.4, 0.1] crumbs=189
+t=  660 wall=  728s true=[149.4, -221.6, 26.0] pose_err=3.47 goal=[146.25, -223.75, 31.25] search corr=[-0.0, -0.2, 0.1] crumbs=196
+t=  720 wall=  760s true=[151.6, -229.3, 23.9] pose_err=3.12 goal=[149.25, -228.25, 26.75] search corr=[-0.0, -0.1, 0.0] crumbs=195
+t=  780 wall=  794s true=[148.4, -201.2, 25.5] pose_err=4.14 goal=[144.25, -203.25, 27.25] search corr=[0.7, -0.5, -0.1] crumbs=179
+t=  840 wall=  828s true=[151.2, -225.5, 28.7] pose_err=2.83 goal=[151.75, -228.75, 23.75] search corr=[0.3, -0.2, -0.0] crumbs=188
+t=  900 wall=  860s true=[151.4, -179.9, 22.9] pose_err=5.45 goal=[147.56, -180.85, 13.22] home corr=[1.4, -1.0, -0.1] crumbs=195
+t=  960 wall=  894s true=[123.9, -117.8, 7.2] pose_err=2.68 goal=[102.24, -94.55, 5.83] home corr=[8.6, 1.7, -0.1] crumbs=195
+t= 1020 wall=  927s true=[99.3, -32.9, 5.5] pose_err=1.46 goal=[98.04, -9.73, 5.54] home corr=[15.1, 3.8, -0.2] crumbs=195
+t= 1080 wall=  962s true=[22.6, -2.3, 7.0] pose_err=0.66 goal=[12.36, 0.15, 2.03] home corr=[17.7, 9.5, -0.2] crumbs=195
+{"success": true, "lap_time_s": 1112.6, "rescued_at_s": {"0": 861.0}, "crashed": [], "crash_cause": {}, "collisions": [8], "worst_hit_ms": [1.13], "out_of_course": [], "battery_dead": [], "final_drift_m": [21.07], "time_s": 1112.6}

@@ -1,0 +1,17 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, 0.0, 1.5] pose_err=0.0 goal=None entrance corr=[0.0, 0.0, 0.0] crumbs=0
+t=   60 wall=   82s true=[36.7, -4.3, 5.5] pose_err=0.1 goal=[42.75, -21.25, 8.25] search corr=[0.0, 0.0, 0.0] crumbs=15
+t=  120 wall=  149s true=[77.4, -3.3, 8.0] pose_err=0.38 goal=[79.75, -6.75, 4.25] search corr=[-0.0, -0.1, 0.1] crumbs=39
+t=  180 wall=  215s true=[100.5, -51.2, 5.3] pose_err=0.45 goal=[104.75, -69.25, 5.75] search corr=[-0.0, -0.1, 0.1] crumbs=73
+t=  240 wall=  278s true=[121.2, -120.4, 4.9] pose_err=0.54 goal=[122.75, -131.75, 7.25] search corr=[-0.0, -0.1, 0.1] crumbs=110
+t=  300 wall=  344s true=[151.2, -181.0, 9.0] pose_err=0.71 goal=[154.75, -182.25, 6.25] search corr=[-0.0, -0.1, 0.1] crumbs=146
+t=  360 wall=  416s true=[152.1, -182.9, 20.5] pose_err=1.35 goal=[156.75, -200.25, 21.25] search corr=[-0.2, -0.0, -1.1] crumbs=158
+t=  420 wall=  481s true=[153.9, -232.6, 25.1] pose_err=1.58 goal=[153.75, -228.75, 27.25] search corr=[-0.2, -0.0, -1.1] crumbs=187
+t=  480 wall=  547s true=[154.7, -236.5, 23.0] pose_err=1.63 goal=[152.25, -240.25, 24.25] search corr=[-0.2, 0.0, -1.1] crumbs=190
+t=  540 wall=  616s true=[150.8, -178.0, 15.9] pose_err=1.06 goal=[148.28, -164.54, 5.25] home corr=[-0.2, -0.3, -1.3] crumbs=190
+t=  600 wall=  687s true=[122.1, -122.5, 6.2] pose_err=0.32 goal=[108.96, -98.6, 4.24] home corr=[0.7, 0.1, -0.3] crumbs=190
+t=  660 wall=  755s true=[100.5, -56.0, 5.2] pose_err=0.25 goal=[99.26, -33.65, 5.18] home corr=[1.8, 0.3, -0.3] crumbs=190
+t=  720 wall=  823s true=[69.1, -0.5, 3.2] pose_err=0.27 goal=[45.57, -5.83, 3.81] home corr=[2.7, 0.6, -0.3] crumbs=190
+t=  780 wall=  895s true=[-0.1, 1.1, 2.4] pose_err=0.41 goal=[12.17, 0.15, 1.61] land corr=[2.9, 0.8, -0.5] crumbs=190
+{"success": true, "lap_time_s": 784.2, "rescued_at_s": {"0": 484.4}, "crashed": [], "crash_cause": {}, "collisions": [1], "worst_hit_ms": [0.65], "out_of_course": [], "battery_dead": [], "final_drift_m": [2.82], "time_s": 784.2}

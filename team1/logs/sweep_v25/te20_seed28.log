@@ -1,0 +1,12 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, -0.0, 1.5] pose_err=0.0 goal=None entrance corr=[0.0, 0.0, 0.0] crumbs=0
+t=   60 wall=   73s true=[69.0, -0.9, 4.3] pose_err=0.38 goal=[73.75, -2.25, 4.75] search corr=[0.0, 0.0, 0.0] crumbs=38
+t=  120 wall=  141s true=[104.7, -95.8, 5.4] pose_err=1.35 goal=[112.25, -101.75, 5.25] search corr=[0.0, 0.0, 0.0] crumbs=97
+t=  180 wall=  211s true=[146.0, -170.2, 4.3] pose_err=2.06 goal=[146.25, -172.75, 5.75] search corr=[0.0, 0.0, 0.0] crumbs=151
+t=  240 wall=  284s true=[124.1, -209.9, 27.4] pose_err=2.36 goal=[125.25, -209.25, 28.25] search corr=[0.0, 0.0, 0.0] crumbs=191
+t=  300 wall=  355s true=[148.7, -223.8, 26.4] pose_err=2.37 goal=[149.25, -228.25, 24.75] search corr=[-0.4, 0.4, -0.0] crumbs=199
+t=  360 wall=  427s true=[139.0, -154.0, 4.6] pose_err=1.81 goal=[122.37, -128.04, 8.14] home corr=[-0.0, -0.1, 0.0] crumbs=205
+t=  420 wall=  502s true=[99.1, -30.7, 5.0] pose_err=0.49 goal=[97.24, -6.83, 4.71] home corr=[0.2, -0.3, 0.2] crumbs=205
+t=  480 wall=  574s true=[-0.3, 0.1, 0.9] pose_err=1.71 goal=[12.14, 0.08, 1.68] land corr=[0.4, -1.0, 0.0] crumbs=205
+{"success": true, "lap_time_s": 489.9, "rescued_at_s": {"0": 311.0}, "crashed": [], "crash_cause": {}, "collisions": [3], "worst_hit_ms": [0.72], "out_of_course": [], "battery_dead": [], "final_drift_m": [0.99], "time_s": 489.9, "battery_end": 0.536, "battery_min": 0.536}

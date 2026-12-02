@@ -1,0 +1,8 @@
+te0 seed7 {"success": true, "lap_time_s": 517.0, "rescued_at_s": {"0": 277.1}, "crashed": [], "crash_cause": {}, "collisions": [1], "worst_hit_ms": [0.63], "out_of_course": [], "battery_dead": [], "final_drift_m": [2.48], "time_s": 517.0}
+te20 seed7 {"success": true, "lap_time_s": 543.4, "rescued_at_s": {"0": 291.9}, "crashed": [], "crash_cause": {}, "collisions": [1], "worst_hit_ms": [0.54], "out_of_course": [], "battery_dead": [], "final_drift_m": [3.17], "time_s": 543.4}
+te20 seed0 {"success": true, "lap_time_s": 571.7, "rescued_at_s": {"0": 322.7}, "crashed": [], "crash_cause": {}, "collisions": [0], "worst_hit_ms": [0.0], "out_of_course": [], "battery_dead": [], "final_drift_m": [1.43], "time_s": 571.7}
+te20 seed4 {"success": true, "lap_time_s": 626.8, "rescued_at_s": {"0": 381.8}, "crashed": [], "crash_cause": {}, "collisions": [0], "worst_hit_ms": [0.0], "out_of_course": [], "battery_dead": [], "final_drift_m": [10.77], "time_s": 626.8}
+te0 seed1 {"success": true, "lap_time_s": 534.1, "rescued_at_s": {"0": 282.0}, "crashed": [], "crash_cause": {}, "collisions": [2], "worst_hit_ms": [0.51], "out_of_course": [], "battery_dead": [], "final_drift_m": [0.95], "time_s": 534.1}
+te0 seed2 {"success": true, "lap_time_s": 548.7, "rescued_at_s": {"0": 305.8}, "crashed": [], "crash_cause": {}, "collisions": [1], "worst_hit_ms": [0.67], "out_of_course": [], "battery_dead": [], "final_drift_m": [7.23], "time_s": 548.7}
+te20 seed6 {"success": true, "lap_time_s": 1112.6, "rescued_at_s": {"0": 861.0}, "crashed": [], "crash_cause": {}, "collisions": [8], "worst_hit_ms": [1.13], "out_of_course": [], "battery_dead": [], "final_drift_m": [21.07], "time_s": 1112.6}
+ALL DONE Fri Nov 27 14:41:07     2026

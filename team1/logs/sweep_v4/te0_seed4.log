@@ -1,0 +1,17 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, 0.0, 1.5] pose_err=0.0 goal=None entrance corr=[0.0, 0.0, 0.0] crumbs=0
+t=   60 wall=   88s true=[40.8, -5.9, 3.9] pose_err=0.13 goal=[49.25, -19.25, 5.75] search corr=[0.0, 0.0, 0.0] crumbs=17
+t=  120 wall=  167s true=[61.9, -4.4, 3.6] pose_err=0.45 goal=[63.25, -5.25, 3.75] search corr=[-0.3, -0.3, -0.2] crumbs=34
+t=  180 wall=  242s true=[87.8, -3.2, 3.8] pose_err=0.57 goal=[92.75, -20.75, 4.75] search corr=[-0.4, -0.2, -0.3] crumbs=53
+t=  240 wall=  318s true=[100.4, -75.2, 5.2] pose_err=0.43 goal=[102.75, -86.25, 5.25] search corr=[-0.9, -0.4, -0.4] crumbs=92
+t=  300 wall=  395s true=[122.7, -133.6, 6.5] pose_err=0.72 goal=[125.25, -151.25, 5.25] search corr=[-0.9, -0.4, -0.4] crumbs=125
+t=  360 wall=  476s true=[143.4, -154.4, 7.8] pose_err=0.96 goal=[142.75, -171.25, 8.25] search corr=[-0.9, -0.2, -0.5] crumbs=148
+t=  420 wall=  556s true=[152.5, -179.2, 18.4] pose_err=2.45 goal=[147.75, -199.25, 14.75] search corr=[-1.5, -0.1, -2.4] crumbs=170
+t=  480 wall=  643s true=[150.1, -235.8, 21.1] pose_err=2.22 goal=[150.0, -237.28, 20.0] search corr=[-1.5, -0.1, -2.4] crumbs=200
+t=  540 wall=  718s true=[151.0, -175.3, 16.2] pose_err=2.25 goal=[138.06, -152.86, 5.97] home corr=[-1.3, -0.2, -2.3] crumbs=190
+t=  600 wall=  800s true=[121.7, -125.2, 7.4] pose_err=0.7 goal=[113.0, -102.71, 4.5] home corr=[-1.1, -0.6, -0.5] crumbs=190
+t=  660 wall=  875s true=[100.8, -64.2, 5.3] pose_err=0.6 goal=[98.82, -41.95, 4.69] home corr=[-1.6, -0.7, -0.5] crumbs=190
+t=  720 wall=  962s true=[87.2, -2.7, 4.1] pose_err=0.68 goal=[63.51, -3.7, 3.35] home corr=[-1.8, -0.8, -0.3] crumbs=190
+t=  780 wall= 1057s true=[12.6, -0.3, 2.9] pose_err=0.39 goal=[12.13, 0.15, 1.59] home corr=[-0.7, -0.2, -0.0] crumbs=190
+{"success": true, "lap_time_s": 802.7, "rescued_at_s": {"0": 477.7}, "crashed": [], "crash_cause": {}, "collisions": [3], "worst_hit_ms": [0.85], "out_of_course": [], "battery_dead": [], "final_drift_m": [1.0], "time_s": 802.7}

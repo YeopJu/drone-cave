@@ -1,0 +1,32 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=  55.0 flying mode=search true=[75.24, -2.79, 5.21] v=[1.04, -0.29, 0.88] cmd=[1.12, -0.58, 1.0] land=False vcap=1.76 clear=1.38 floor=inf rd=4.09
+t=  55.3 flying mode=search true=[75.56, -2.92, 5.48] v=[1.14, -0.54, 0.96] cmd=[1.21, -0.67, 1.0] land=False vcap=1.94 clear=1.51 floor=inf rd=4.52
+t=  55.6 flying mode=search true=[75.92, -3.1, 5.82] v=[1.11, -0.71, 1.15] cmd=[0.91, -1.03, 1.0] land=False vcap=2.12 clear=inf floor=inf rd=5.09
+t=  55.9 flying mode=search true=[76.23, -3.36, 6.15] v=[0.99, -0.96, 1.12] cmd=[0.78, -1.08, 1.0] land=False vcap=2.17 clear=inf floor=inf rd=5.47
+t=  56.2 flying mode=search true=[76.56, -3.61, 6.5] v=[1.4, -0.5, 1.14] cmd=[1.58, -0.01, 1.0] land=False vcap=2.04 clear=inf floor=inf rd=5.18
+t=  56.5 flying mode=search true=[77.04, -3.68, 6.83] v=[1.72, -0.07, 1.09] cmd=[1.66, 0.1, 1.0] land=False vcap=2.20 clear=inf floor=inf rd=5.06
+t=  56.8 flying mode=search true=[77.57, -3.69, 7.15] v=[1.78, -0.01, 1.06] cmd=[1.69, 0.12, 1.0] land=False vcap=2.37 clear=inf floor=inf rd=6.55
+t=  57.1 flying mode=search true=[78.11, -3.67, 7.47] v=[1.83, 0.1, 1.02] cmd=[1.6, 0.16, 1.0] land=False vcap=2.45 clear=inf floor=inf rd=7.03
+t=  57.4 flying mode=search true=[78.64, -3.63, 7.77] v=[1.6, 0.16, 1.03] cmd=[1.24, 0.14, 1.0] land=False vcap=2.35 clear=inf floor=inf rd=7.55
+t=  57.7 flying mode=search true=[79.05, -3.59, 8.06] v=[1.12, 0.08, 0.93] cmd=[0.58, 0.09, 1.0] land=False vcap=2.15 clear=1.50 floor=inf rd=8.03
+t=  58.0 flying mode=search true=[79.3, -3.6, 8.34] v=[0.53, -0.08, 1.01] cmd=[-0.44, 1.27, 1.0] land=False vcap=1.87 clear=1.27 floor=inf rd=8.44
+t=  58.3 flying mode=search true=[79.36, -3.55, 8.67] v=[-0.09, 0.54, 1.1] cmd=[-0.47, 1.1, 0.91] land=False vcap=1.50 clear=1.08 floor=inf rd=9.00
+t=  58.6 flying mode=search true=[79.28, -3.29, 8.99] v=[-0.34, 1.05, 1.03] cmd=[-0.52, 1.15, 0.81] land=False vcap=1.50 clear=1.10 floor=inf rd=9.00
+t=  58.9 flying mode=search true=[79.17, -2.95, 9.28] v=[-0.47, 1.13, 0.99] cmd=[-0.96, 0.95, 1.0] land=False vcap=1.73 clear=1.26 floor=inf rd=9.32
+t=  59.2 flying mode=search true=[79.01, -2.63, 9.58] v=[-0.52, 0.97, 0.96] cmd=[-0.47, 0.88, 1.0] land=False vcap=2.00 clear=1.41 floor=inf rd=9.40
+t=  59.5 flying mode=search true=[78.85, -2.36, 9.83] v=[-0.55, 0.84, 0.73] cmd=[-0.38, 0.72, 1.0] land=False vcap=2.13 clear=1.40 floor=inf rd=9.66
+t=  59.8 flying mode=search true=[78.68, -2.15, 10.06] v=[-0.53, 0.58, 0.83] cmd=[-0.09, 0.35, 1.0] land=False vcap=2.29 clear=1.28 floor=inf rd=9.81
+t=  60.1 flying mode=search true=[78.6, -2.01, 10.36] v=[0.08, 0.29, 1.17] cmd=[1.75, -0.0, -1.0] land=False vcap=2.38 clear=1.04 floor=inf rd=10.25
+t=  60.4 flying mode=search true=[78.8, -1.98, 10.58] v=[1.2, -0.18, 0.23] cmd=[1.32, -0.05, -1.0] land=False vcap=1.98 clear=0.75 floor=inf rd=11.39
+t=  60.7 flying mode=search true=[79.21, -2.15, 10.58] v=[1.35, -0.83, 0.12] cmd=[0.43, 0.58, -1.0] land=False vcap=1.50 clear=0.58 floor=inf rd=10.59
+t=  61.0 flying mode=search true=[79.51, -2.38, 10.67] v=[0.49, -0.68, 0.32] cmd=[-0.37, 0.51, -0.65] land=False vcap=1.50 clear=0.31 floor=inf rd=inf
+   HIT #1 at t=61.2: 0.98 m/s status=flying
+t=  61.3 flying mode=search true=[79.51, -2.53, 10.83] v=[-0.4, -0.19, 0.77] cmd=[-0.42, 0.62, -0.14] land=False vcap=1.50 clear=0.08 floor=inf rd=10.82
+t=  61.6 flying mode=search true=[79.32, -2.46, 10.98] v=[-0.84, 0.01, 0.25] cmd=[-0.35, 0.62, -0.01] land=False vcap=1.50 clear=0.04 floor=inf rd=10.89
+t=  61.9 flying mode=search true=[78.91, -2.37, 11.19] v=[-1.41, 0.35, 0.68] cmd=[-0.16, 0.76, -0.12] land=False vcap=1.50 clear=0.02 floor=inf rd=10.66
+t=  62.2 flying mode=search true=[78.67, -2.36, 11.29] v=[-0.35, 0.09, 0.16] cmd=[-0.13, 0.86, -0.25] land=False vcap=1.50 clear=0.01 floor=inf rd=10.62
+t=  62.5 flying mode=search true=[78.69, -2.24, 11.3] v=[0.48, 0.54, -0.05] cmd=[-0.55, 0.68, -0.14] land=False vcap=1.50 clear=0.01 floor=inf rd=11.45
+t=  62.8 flying mode=search true=[78.73, -2.21, 11.3] v=[-0.45, -0.11, 0.14] cmd=[-0.85, 0.3, -0.16] land=False vcap=1.50 clear=0.01 floor=inf rd=inf
+t=  63.1 flying mode=search true=[78.33, -2.24, 11.43] v=[-2.11, 0.13, 0.75] cmd=[-0.69, 0.52, -0.17] land=False vcap=1.50 clear=0.01 floor=inf rd=11.11
+False crashed frame broken at 2.4 m/s

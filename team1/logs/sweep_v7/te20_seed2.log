@@ -1,0 +1,17 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, 0.0, 1.5] pose_err=0.0 goal=None entrance corr=[0.0, 0.0, 0.0] crumbs=0
+t=   60 wall=   71s true=[45.2, -7.1, 2.8] pose_err=0.24 goal=[57.25, -18.25, 1.25] search corr=[0.0, 0.0, 0.0] crumbs=19
+t=  120 wall=  143s true=[87.3, -4.4, 3.3] pose_err=0.47 goal=[93.25, -21.25, 3.25] search corr=[0.0, 0.0, 0.0] crumbs=45
+t=  180 wall=  209s true=[100.9, -74.6, 4.6] pose_err=0.54 goal=[101.75, -93.75, 4.25] search corr=[0.0, 0.0, 0.0] crumbs=83
+t=  240 wall=  278s true=[124.4, -136.0, 5.9] pose_err=1.18 goal=[129.75, -150.25, 5.75] search corr=[0.0, 0.0, 0.0] crumbs=117
+t=  300 wall=  353s true=[151.5, -178.3, 13.6] pose_err=2.03 goal=[152.25, -177.75, 15.75] search corr=[0.0, 0.0, 0.0] crumbs=149
+t=  360 wall=  455s true=[152.1, -220.5, 26.5] pose_err=2.2 goal=[163.25, -235.25, 25.75] search corr=[0.0, 0.0, 0.0] crumbs=176
+t=  420 wall=  574s true=[150.6, -212.5, 28.6] pose_err=2.29 goal=[166.75, -236.25, 25.75] search corr=[-0.1, -0.2, 0.2] crumbs=180
+t=  480 wall=  710s true=[152.9, -231.6, 23.8] pose_err=2.38 goal=[166.25, -237.25, 25.75] search corr=[-0.2, -0.0, 0.1] crumbs=189
+t=  540 wall=  797s true=[151.0, -180.4, 19.4] pose_err=2.09 goal=[149.36, -181.32, 9.55] home corr=[0.2, -0.2, 0.0] crumbs=189
+t=  600 wall=  882s true=[122.8, -132.7, 6.4] pose_err=1.28 goal=[118.0, -110.54, 1.84] home corr=[0.8, 0.1, 0.1] crumbs=189
+t=  660 wall=  968s true=[100.6, -75.1, 4.3] pose_err=0.9 goal=[100.19, -53.04, 4.67] home corr=[1.0, 0.3, -0.2] crumbs=189
+t=  720 wall= 1048s true=[96.3, -5.9, 4.9] pose_err=0.57 goal=[72.66, -1.22, 4.09] home corr=[0.3, 0.3, 0.1] crumbs=189
+t=  780 wall= 1125s true=[22.6, -1.8, 6.2] pose_err=0.33 goal=[12.17, 0.15, 1.61] home corr=[0.4, -0.3, 0.1] crumbs=189
+{"success": true, "lap_time_s": 812.3, "rescued_at_s": {"0": 486.3}, "crashed": [], "crash_cause": {}, "collisions": [7], "worst_hit_ms": [1.06], "out_of_course": [], "battery_dead": [], "final_drift_m": [0.74], "time_s": 812.3}
