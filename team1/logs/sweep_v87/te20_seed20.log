@@ -1,0 +1,9 @@
+pybullet build time: Oct 21 2025 10:47:45
+argv[0]=
+t=    0 wall=    0s true=[0.0, 0.0, 1.5] pose_err=0.0 goal=None entrance corr=[0.0, 0.0, 0.0] crumbs=0
+t=   60 wall=  164s true=[100.2, -13.6, 4.7] pose_err=0.88 goal=[98.75, -33.25, 8.25] search corr=[0.0, 0.0, 0.0] crumbs=52
+t=  120 wall=  319s true=[147.7, -163.7, 5.6] pose_err=3.69 goal=[148.75, -179.75, 13.25] search corr=[0.0, 0.0, 0.0] crumbs=134
+t=  180 wall=  468s true=[151.0, -230.8, 23.7] pose_err=4.91 goal=[151.05, -210.35, 23.76] home corr=[0.0, 0.0, 0.0] crumbs=174
+t=  240 wall=  628s true=[110.7, -97.5, 6.0] pose_err=2.4 goal=[98.94, -75.66, 4.87] home corr=[1.5, 0.3, -0.1] crumbs=167
+t=  300 wall=  790s true=[22.2, -2.0, 6.0] pose_err=0.63 goal=[12.25, 0.06, 1.57] home corr=[3.0, 1.0, 0.1] crumbs=167
+{"success": true, "lap_time_s": 314.0, "rescued_at_s": {"0": 175.0}, "crashed": [], "crash_cause": {}, "collisions": [1], "worst_hit_ms": [0.73], "out_of_course": [], "battery_dead": [], "final_drift_m": [3.04], "time_s": 314.0, "land_dist": 0.14, "battery_end": 0.68, "battery_min": 0.68}

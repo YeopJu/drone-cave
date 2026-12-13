@@ -27,7 +27,7 @@ Flight. A carrot LOOK m along the path, speed limited by the nearest return ahea
 walls closer than PUSH_R, under 2 m/s (the crash speed) everywhere.
 """
 import numpy as np
-from scipy.ndimage import binary_dilation, binary_erosion, distance_transform_edt
+from scipy.ndimage import binary_dilation, binary_erosion, distance_transform_edt, uniform_filter
 from scipy.spatial import cKDTree
 from skimage.graph import MCP_Geometric
 
@@ -56,9 +56,14 @@ MAX_JUMP = 1.5            # m
 PLAN_XY, PLAN_Z = 25.0, 10.0   # m: half-size of the planning box
 CLEAR = 0.7               # m from rock to plan through
 WALL_W = 3.0              # extra cost per m inside 1.5 m of rock
-REPLAN_S = 2.0
+REPLAN_S = 1.0
 SWITCH_GAIN = 3.0         # m a new frontier must beat the current goal by
-TARGET_W = 1.5            # weight of the straight-line distance from a frontier on to the target
+INFO_R = 2.0              # m round a frontier where unknown space is counted...
+INFO_W = 8.0              # ...and up to this many m taken off its score for it
+VISIT_CELL = 5.0          # m squares for the time-spent charge on frontiers...
+VISIT_W = 5.0             # ...m per minute spent there...
+VISIT_MAX = 30.0          # ...at most
+TARGET_W = 2.0            # weight of the straight-line distance from a frontier on to the target
 MIN_FRONT = 3.0           # m: frontiers closer than this to the drone are not goals
 REACHED_R = 2.5           # m around a frontier goal already reached: no longer a goal
 GIVEUP_S = 40.0           # s without getting GIVEUP_GAIN closer to a goal: give it up
@@ -71,14 +76,16 @@ CRUMB_LOOP = 2.5          # m: back this close to an older crumb, cut the loop o
 
 # flight
 LOOK = 1.5                # m carrot
-V_MAX = 1.5               # m/s horizontal, with rock close to the side...
-V_FAST = 2.5              # m/s ...up to this with room (crash speed into rock is 2 m/s; the braking on
-SLOW_CLEAR = 0.9          # m      rock ahead below still applies)
-FAST_CLEAR = 1.6          # m
+V_MAX = 1.8               # m/s horizontal, with rock close to the side...
+V_FAST = 3.0              # m/s ...up to this with room (crash speed into rock is 2 m/s; the braking on
+SLOW_CLEAR = 0.6          # m      rock ahead below still applies)
+FAST_CLEAR = 1.2          # m
 CLEAR_BAND = 0.8          # m: rock within this of the drone's height counts as "to the side"
+TUBE_GAIN = 0.9           # 1/s: speed allowed per m of free tube ahead (0.6 lost ~22 s a run, all outbound;
+                          # at up to 4.6 m/s^2 of braking, 3 m/s stops within about 1 m)
 TUBE_R = 0.8              # m: radius of the flight tube ahead that braking looks into
-VZ_MAX = 1.0              # m/s down
-CLIMB_AIR = 3.0           # m of free air mapped straight above: climb at VZ_MAX
+VZ_MAX = 1.4              # m/s down
+CLIMB_AIR = 3.5           # m of free air mapped straight above: climb at VZ_MAX
 VZ_UP_MAX = 0.6           # m/s up: the LiDAR does not see above 33 deg, so a ceiling comes up unseen; climbing
                           # at 1.0 in strong wind, a drone was sucked onto one and beaten against it, twice
 PUSH_R = 1.0              # m
@@ -86,6 +93,8 @@ SELF_R = 0.45             # m: LiDAR returns this close to the body centre are t
 YAW_RATE_MAX = 0.6
 TURN_DEADBAND = np.radians(40.0)
 SEARCH_MAX_R = 24.0       # m around the hint (sideways) searched; it may be 20 m off
+SEARCH_WIDE_R = 40.0      # m from an off hint (sideways)... 
+SEARCH_LATE_S = 90.0      # s ...after first coming within which, start the search anyway
 SEARCH_START_R = 15.0     # m from an off hint (sideways) at which the search starts
 SEARCH_HINT_W = 1.0       # per m from the hint: search near it first
 LOOK_R = 4.0              # m around the drone counted as looked over while searching (detector 6 m)
@@ -93,12 +102,21 @@ LOOK_CELL = 1.0           # m squares
 LOOK_HALF_FOV = 50.0      # deg round the nose counted as looked at (the detector's is 60)
 LOOK_NEAR = 2.0           # m: this close, looked at whichever way the nose points
 LOOK_MAX_AGL = 4.5        # m above the floor: higher up, nothing counts as looked at
+LOOK_R_EXPLORE = 3.0      # m: with a hint known to be off, the floor passed while still exploring near it
+                          # counts as looked over too, within this (less than LOOK_R: flying faster)...
+LOOK_EXPLORE_R = 30.0     # m ...within this of the hint sideways. Searched again from the start, two drones
+                          # went back down 20 m to the floor of a tall chamber explored minutes before
 SEARCH_XY_R = 3.0         # m: an off hint (or the survivor seen) counts as reached this close sideways...
 HINT_DZ = 15.0            # m: ...at any height within this of an off hint
+SEARCH_FILL_W = 6.0       # m added to a search square by the share of the 5x5 m round it looked over already:
+                          # open ground first, slivers left beside a path flown last. Filling the 1-2 m strips
+                          # left beside the exploring pass first, a drone went 40 m the wrong way (+70 s)
 LOW_W = 2.0               # per m above the lowest reachable voxel there: search near the floor
-SEARCH_YAW_RATE = 0.5     # rad/s while searching: sweep the detector's 120 deg around
+SEARCH_YAW_RATE = 1.0     # rad/s while searching: sweep the detector's 120 deg around
+SEARCH_V = 2.0            # m/s at most while searching: at 3 m/s a drone passed 1.9 m from the survivor with
+                          # the detector the other way, and searched on for ten minutes (home with 4 % battery)
 RESCUE_R = 2.5            # m: survivor this close and in view counts as reached
-HOLD_S = 2.0
+HOLD_S = 0.3              # s held within RESCUE_R before turning home (was 2.0; the sim counts the rescue at 3 m)
 STUCK_S = 3.0
 STUCK_BLOCK_R = 0.75      # m: ball left out of the plan ahead of a drone that is stuck...
 STUCK_BLOCK_S = 120.0     # s ...for this long
@@ -110,14 +128,21 @@ CEIL_SOFT = 1.5           # m: rock this close straight above makes a voxel dear
 CEIL_W = 6.0              # ...by this much (per voxel step)
 CEIL_FLY = 1.0            # m: rock this close above in flight: descend
 LAND_XY = 0.5             # m from the base: hold over it and descend...
-LAND_AGL = 0.2            # m: ...and land from this height. From 0.5 m, the sim's own descent took
+LAND_APPROACH_R = 8.0     # m from the base: come down to LAND_APPROACH_AGL on the way in...
+LAND_APPROACH_AGL = 0.6   # m above the floor
+LAND_TOUCH_LOST = 0.4     # m: range_down lost right after a reading under this = on the floor
+LAND_HOLD_R = 2.0         # m from the base: inside this (off the hold radius), re-centre at the height held
+LAND_APPROACH_GAIN = 1.0  # m/s per m from the base on the final approach (2 m/s at most, 0.4 at least)
+LAND_AGL = 0.25           # m: ...and land from this height. From 0.5 m, the sim's own descent took
                           # 4 s in the turbulence by the floor, bouncing (a touch faster than 0.6 m/s is
                           # no landing), and slid a drone 2.8 m: outside the home radius, twice
 LAND_SLOW_AGL = 0.5       # m: below this, descend over the base at 0.3 m/s (0.8 m/s above LAND_FAST_AGL, 0.5 between)
-LAND_LATE_S = 12.0        # s over the base without landing: land from up to 0.5 m at up to 0.4 m/s
+LAND_LATE_S = 6.0        # s over the base without landing: land from up to 0.5 m at up to 0.4 m/s
 LAND_LAST_S = 30.0        # s: land from up to 0.3 m, whatever the speed
+LAND_CALM_XY = 0.2        # m/s sideways at most to hand over on the late rule...
+LAND_TOUCH_XY = 0.3       # ...and touching the floor
 LAND_TOUCH = 0.16         # m range_down: the drone on (or all but on) the floor
-LAND_STILL = 0.2          # m/s: at LAND_AGL this slow, hand over. At 0.3 a drone still sinking was handed
+LAND_STILL = 0.25         # m/s: at LAND_AGL this slow, hand over. At 0.3 a drone still sinking was handed
                           # over, touched at over 0.6 m/s with the sim's own 0.5 m/s descent, bounced and slid 3.3 m
 LAND_GPS_N = 50           # ticks of GPS - pose averaged while landing...
 LAND_GPS_TRUST = 3.0      # m: ...and trusted over the pose when they differ by more (a pose 5 m off in
@@ -223,6 +248,7 @@ class SlamAgent(Agent):
         r = int(np.ceil(LOOK_R / LOOK_CELL))
         self.look_off = [(i, j) for i in range(-r, r + 1) for j in range(-r, r + 1)
                          if (i * i + j * j) * LOOK_CELL ** 2 <= LOOK_R ** 2]
+        self.look_off_explore = [d for d in self.look_off if (d[0] ** 2 + d[1] ** 2) * LOOK_CELL ** 2 <= LOOK_R_EXPLORE ** 2]
         self.heading = None                # nose direction held until the way on swings past TURN_DEADBAND
         self.entrance = np.array(info["entrance"] or self.base, dtype=float)
         sb = info.get("staging_box")
@@ -232,6 +258,9 @@ class SlamAgent(Agent):
         self.corr = np.zeros(3)
         self.mode = "entrance"
         self.over_base_since = None        # t the landing first held over the base
+        self.visit = {}                    # s spent searching per VISIT_CELL square
+        self.near_hint_since = None        # t first within SEARCH_WIDE_R of an off hint
+        self.last_rd = None                # last finite range_down while landing
         self.gps_off = []                  # GPS - pose (xy), last LAND_GPS_N ticks of the landing
         self.tick = 0
         self.path, self.path_i, self.goal, self.goal_score = [], 0, None, np.inf
@@ -309,8 +338,16 @@ class SlamAgent(Agent):
 
     # ------------------------------------------------------------------ planning
     def front_score(self, cum, world):
-        """Path there plus TARGET_W x straight line on: TARGET_W > 1 favours frontiers further toward the target."""
-        return cum + TARGET_W * np.linalg.norm(world - self.target, axis=1)
+        """Path there plus TARGET_W x straight line on: TARGET_W > 1 favours frontiers further toward the target.
+        Plus a charge for time already spent where the frontier is (VISIT_CELL squares, VISIT_W m per
+        minute, at most VISIT_MAX m): a hint beside a tall chamber kept a drone exploring the chamber
+        -- every new frontier in it looked nearer the hint than the way round -- for twelve minutes."""
+        score = cum + TARGET_W * np.linalg.norm(world - self.target, axis=1)
+        if self.visit:
+            cells = np.floor(np.asarray(world)[:, :2] / VISIT_CELL).astype(int)
+            spent = np.array([self.visit.get((int(a), int(b)), 0.0) for a, b in cells])
+            score = score + np.minimum(VISIT_W * spent / 60.0, VISIT_MAX)
+        return score
 
     def give_up_check(self, pose, t):
         """Outbound goal not got GIVEUP_GAIN closer to in GIVEUP_S: give it (and its surroundings) up."""
@@ -494,7 +531,11 @@ class SlamAgent(Agent):
             idx, world = idx[keep], world[keep]
         if not len(idx):
             return None
-        score = self.front_score(cum[tuple(idx.T)], world)
+        # Favour frontiers that open onto much unknown (a passage on) over small unknown pockets (a
+        # crevice, a dead end): unknown voxels within INFO_R, as a fraction, take up to INFO_W m off.
+        r = int(round(INFO_R / VOX))
+        unk = uniform_filter((L == 0).astype(np.float32), size=2 * r + 1, mode="constant")
+        score = self.front_score(cum[tuple(idx.T)], world) - INFO_W * unk[tuple(idx.T)]
         k = int(np.argmin(score))
         if self.goal is not None:
             # Keep the current goal unless the new one is clearly better and the old one is still open ground.
@@ -609,6 +650,8 @@ class SlamAgent(Agent):
         d = np.linalg.norm(rel, axis=1)
         if v_max is None:
             v_max = self.v_cap = self.speed_cap(rel) if len(rel) else V_MAX
+        if self.mode == "search" and self.search is not None:
+            v_max = min(v_max, SEARCH_V)
         dirn = e / (np.linalg.norm(e) + 1e-6)
         # Brake for rock inside the tube the drone is about to fly through, not inside a 45 degree
         # cone: the cone took in the floor and ceiling ahead and braked a clear passage to 1.2 m/s
@@ -617,7 +660,7 @@ class SlamAgent(Agent):
         off = np.linalg.norm(rel - along[:, None] * dirn, axis=1)
         ahead = (along > 0) & (off < TUBE_R)
         r_ahead = along[ahead].min() if ahead.any() else 35.0
-        speed = np.clip(0.6 * (r_ahead - 0.6), 0.3, v_max)
+        speed = np.clip(TUBE_GAIN * (r_ahead - 0.6), 0.3, v_max)
         # Full speed towards a carrot more than 1 m off, proportional inside that (the path's end).
         v = e * (speed / max(np.linalg.norm(e), 1.0))
         close = d < PUSH_R
@@ -699,7 +742,7 @@ class SlamAgent(Agent):
             return 0.0
         return float(np.clip(1.0 * wrap(self.heading - self._yaw), -YAW_RATE_MAX, YAW_RATE_MAX))
 
-    def mark_looked(self, pose):
+    def mark_looked(self, pose, offs=None):
         """Mark the LOOK_CELL squares within LOOK_R that the detector faces now (its half FOV round the
         nose), and all within LOOK_NEAR -- not with the drone more than LOOK_MAX_AGL above the floor
         (the survivor lies on it, the detector reaches 6 m). Marked all round regardless, a drone that
@@ -711,7 +754,7 @@ class SlamAgent(Agent):
         f = (pose[:2] / LOOK_CELL) - c - 0.5          # drone inside its square, in cells
         fwd = np.array([np.cos(self._yaw), np.sin(self._yaw)])
         cos_fov = np.cos(np.radians(LOOK_HALF_FOV))
-        for d in self.look_off:
+        for d in (self.look_off if offs is None else offs):
             r = np.array(d, dtype=float) - f
             n = np.hypot(r[0], r[1])
             if n * LOOK_CELL < LOOK_NEAR or (r @ fwd) / n >= cos_fov:
@@ -738,6 +781,12 @@ class SlamAgent(Agent):
         k_c = np.flatnonzero(cand)[fresh]
         z = world[k_c, 2]
         score = cum[tuple(idx[k_c].T)] + SEARCH_HINT_W * dh[k_c] + LOW_W * (z - z.min())
+        if self.looked:
+            fc = cells[fresh]
+            done = {}
+            for a, b in {(int(a), int(b)) for a, b in fc}:
+                done[(a, b)] = sum((a + i, b + j) in self.looked for i in range(-2, 3) for j in range(-2, 3)) / 25.0
+            score = score + SEARCH_FILL_W * np.array([done[(int(a), int(b))] for a, b in fc])
         k = k_c[int(np.argmin(score))]
         self.goal = world[k]
         return idx[k]
@@ -766,6 +815,8 @@ class SlamAgent(Agent):
 
         if self.mode == "search":
             self.add_crumb(pose)
+            c = (int(np.floor(pose[0] / VISIT_CELL)), int(np.floor(pose[1] / VISIT_CELL)))
+            self.visit[c] = self.visit.get(c, 0.0) + 0.1
             if seen and np.linalg.norm(seen[0] - pose) < RESCUE_R:
                 self.hold_since = self.hold_since or t
                 if t - self.hold_since > HOLD_S:
@@ -786,6 +837,12 @@ class SlamAgent(Agent):
             hxy, hdz = np.hypot(*(self.hint - pose)[:2]), abs(self.hint[2] - pose[2])
             at_hint = (hdz < HINT_DZ and (hxy < SEARCH_START_R or (self.target_giveups > 0 and hxy < SEARCH_MAX_R))
                        if self.hint_err > 0 else np.linalg.norm(self.hint - pose) < 1.5)
+            # Or, a hint known to be off, kept circling within SEARCH_WIDE_R of it for SEARCH_LATE_S: the hint
+            # can lie in the rock past a chamber whose frontiers all look closer to it than the way round
+            # does -- a drone explored such a chamber 37 m from the hint for eleven minutes, never nearer.
+            if self.hint_err > 0 and hxy < SEARCH_WIDE_R:
+                self.near_hint_since = self.near_hint_since or t
+                at_hint = at_hint or t - self.near_hint_since > SEARCH_LATE_S
             if not seen and self.search is None and at_hint:
                 # At the hint and nothing in view: search around it, turning to sweep the detector.
                 self.search = True
@@ -793,6 +850,8 @@ class SlamAgent(Agent):
             self.seen_now = bool(seen)
             if self.search is not None and not seen:
                 self.mark_looked(pose)
+            elif self.search is None and not seen and self.hint_err > 0 and hxy < LOOK_EXPLORE_R:
+                self.mark_looked(pose, self.look_off_explore)
             if seen:
                 self.backtrack, self.area_ref = None, None
             else:
@@ -829,7 +888,15 @@ class SlamAgent(Agent):
                     pose = pose + np.array([off[0], off[1], 0.0])
             e = self.base - pose
             dxy = np.hypot(e[0], e[1])
-            low = np.isfinite(obs.range_down) and obs.range_down < LAND_AGL
+            # The rangefinder reads nothing under its 0.1 m minimum: a reading lost right after a low one
+            # is the drone on the floor (taken as "high", it was told to come down further, drifted out of
+            # the hold radius and was sent back up to the approach height).
+            rd_now = obs.range_down
+            if not np.isfinite(rd_now) and self.last_rd is not None and self.last_rd < LAND_TOUCH_LOST:
+                rd_now = 0.05
+            elif np.isfinite(rd_now):
+                self.last_rd = rd_now
+            low = rd_now < LAND_AGL
             if dxy < LAND_XY:
                 self.over_base_since = self.over_base_since or t
             # Fallback: held over the base this long and not down to LAND_AGL (ground effect, a
@@ -839,30 +906,46 @@ class SlamAgent(Agent):
             # calm); after LAND_LAST_S from up to 0.3 m whatever the speed -- hovering on there, three
             # drones were beaten into the floor or ran the clock out (one hovered eight minutes).
             held = t - self.over_base_since if self.over_base_since else 0.0
-            rd = obs.range_down if np.isfinite(obs.range_down) else np.inf
+            rd = rd_now
             vel = np.asarray(obs.vel, dtype=float)
-            calm = np.hypot(vel[0], vel[1]) < 0.4 and abs(vel[2]) < 0.4
+            # Calm enough to hand over: the sim then sinks at 0.5 m/s and lands only on a contact under
+            # 0.6 m/s, so the horizontal speed must be small -- handed over at 0.4-0.6 m/s sideways, a
+            # drone touched too fast, bounced and slid 5 m off the base.
+            vxy = float(np.hypot(vel[0], vel[1]))
+            calm = vxy < LAND_CALM_XY and abs(vel[2]) < 0.3
             if dxy < LAND_XY and low and np.linalg.norm(vel) < LAND_STILL:
                 return Command(land=True)
             # Handed over at 0.4 m, the sim's own landing bounced a drone off the floor in the gusts and
             # blew it 4.8 m off: hand over only touching the floor, where the first contact lands it.
             # (Waiting on the floor for a still moment was tried: pressed down in the gusts for longer,
             # three of four drones were beaten about and failed. Handing over at once is better.)
-            if dxy < 2 * LAND_XY and held > LAND_LATE_S and (rd < LAND_TOUCH or (rd < 0.3 and calm)):
+            if dxy < 2 * LAND_XY and held > LAND_LATE_S and ((rd < LAND_TOUCH and vxy < LAND_TOUCH_XY) or (rd < 0.3 and calm)):
                 return Command(land=True)
             if dxy < 2 * LAND_XY and held > LAND_LAST_S and rd < 0.3:
                 return Command(land=True)
             if dxy < LAND_XY or (held > LAND_LATE_S and dxy < 2 * LAND_XY):
                 high = np.isfinite(obs.range_down) and obs.range_down > LAND_FAST_AGL
                 slow = np.isfinite(obs.range_down) and obs.range_down < LAND_SLOW_AGL
-                vz = 0.0 if low else (-0.8 if high else (-0.3 if slow else -0.5))
+                # Low, press gently on down instead of holding: held at 0 m/s by the floor, the ground effect
+                # lifted the drone and it bobbed 0.15-0.56 m for 11 s without ever settling to hand over.
+                vz = -0.1 if low else (-0.8 if high else (-0.2 if slow else -0.6))
                 if held > LAND_LATE_S:
                     vz = -0.35          # not settling: press on down to the floor
-                v = np.array([0.8 * e[0], 0.8 * e[1], vz])
+                v = np.array([1.0 * e[0], 1.0 * e[1], vz])
                 return Command(vel=v, yaw_rate=0.0)
-            # In fast and slowing down on the way, to stop over the base, not to creep the last 3 m.
-            v = self.fly_to(np.array([self.base[0], self.base[1], pose[2]]), pose, hits, obs,
-                            v_max=float(np.clip(0.7 * dxy, 0.3, 2.0)))
+            # Close by (blown off the hold radius while low), re-centre at the height held, no fly_to: its
+            # floor guard (up at 0.4 m/s under 0.9 m) bounced a drone up to 1.4 m and back, and the land
+            # command went with it still sinking -- the sim's landing then slid it 4.6 m off.
+            if dxy < LAND_HOLD_R:
+                return Command(vel=np.array([1.0 * e[0], 1.0 * e[1], 0.0]), yaw_rate=0.0)
+            # In fast and slowing down on the way, to stop over the base, not to creep the last 3 m; and
+            # coming down to LAND_APPROACH_AGL on the way in, so that little descent is left over the base
+            # (held at cruise height to the base, the drone spent 10 s there sinking and settling).
+            z = pose[2]
+            if dxy < LAND_APPROACH_R and np.isfinite(obs.range_down):
+                z = pose[2] - max(0.0, obs.range_down - LAND_APPROACH_AGL)   # down only, never back up
+            v = self.fly_to(np.array([self.base[0], self.base[1], z]), pose, hits, obs,
+                            v_max=float(np.clip(LAND_APPROACH_GAIN * dxy, 0.4, 2.0)))
             return self.out(v, pose, t)
 
         if t >= self.next_plan:
