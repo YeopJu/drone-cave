@@ -338,7 +338,7 @@ GPS가 끊기는 동굴(`rescue_easy` 맵, DARPA SubT 대회의 `simple_cave_01`
 | 13 | 추가로 한 것 | 어필 포인트 7가지 | 11장 |
 | 14 | 버린 시도와 한계 | 정직한 검증, 남은 과제 | 7장, 10장 |
 | 14-1 | 번외: 빠른 반복 실험 | 20판 반복으로 311.5 → 292.0초, 제출은 v79 | 14장 |
-| 15 | 결론 + 시연 영상 | 요약 + 뷰어 녹화 | |
+| 15 | 결론 + 시연 영상 | 요약 + 뷰어 녹화 | `team1/video/v79_seed0_5x.mp4` |
 
 **그래프 추천:**
 - 버전별 랩타임 꺾은선 그래프 (5장 표의 숫자 사용)
@@ -377,6 +377,7 @@ GPS가 끊기는 동굴(`rescue_easy` 맵, DARPA SubT 대회의 `simple_cave_01`
 | `team1/tools/` | 분석 도구 (손실 측정, 충돌·착륙·이탈·수색 추적, 결과 비교) |
 | `team1/pid/` | 키보드 비행 기록, PID 오차 로그 |
 | `docs/team1_improvements.md` | 개선 검토와 참고 논문 |
+| [`team1/video/v79_seed0_5x.mp4`](team1/video/v79_seed0_5x.mp4) | **시연 영상**: v79, 시드 0, 오차 0. 구조 169.2초, 랩타임 306.1초로 성공. 뷰어 화면 녹화를 5배속으로 줄인 5분 11초 영상 |
 | `team1/versions/team1_fast_d64_trial.py` | 번외 실험 d64 (제출용 아님, 14장) |
 | `team1/summary/fast_track_log.md` | 번외 실험 라운드별 기록 |
 
