@@ -60,6 +60,8 @@ GPS가 끊기는 동굴(`rescue_easy` 맵, DARPA SubT 대회의 `simple_cave_01`
 | 기본 조건, 처음 보는 시드 31~80 | **50/50** | 310.1 s | 311.4 s |
 | 도전 조건, 처음 보는 시드 31~80 | **50/50** | 317.6 s | 325.2 s |
 
+**시드별 결과표(162판 전부):** [`team1/summary/v79_seeds.md`](team1/summary/v79_seeds.md), CSV는 [`team1/summary/v79_seeds_0_80.csv`](team1/summary/v79_seeds_0_80.csv)
+
 | 안전 지표 (162판 전체) | 값 | 기준 |
 |---|---|---|
 | 가장 센 충돌 | 0.99 m/s | 2.0 m/s 넘으면 추락 |
@@ -373,7 +375,7 @@ GPS가 끊기는 동굴(`rescue_easy` 맵, DARPA SubT 대회의 `simple_cave_01`
 | `team1/versions/` | 버전별 백업 (v7 ~ v91, 폐기한 버전은 `_rejected`) |
 | `team1/dev/` | 시험용 사본 |
 | `team1/logs/` | 실행 기록. 폴더 하나가 시험 한 묶음, 파일 하나가 한 판 (`te{오차}_seed{시드}.log`, 마지막 줄이 결과) |
-| `team1/summary/` | 결과 요약 CSV (데모 비교, 어려운 조건, 지형 분석) |
+| `team1/summary/` | 결과 요약 (**v79 시드별 결과표 `v79_seeds.md`**, 데모 비교, 어려운 조건, 지형 분석) |
 | `team1/tools/` | 분석 도구 (손실 측정, 충돌·착륙·이탈·수색 추적, 결과 비교) |
 | `team1/pid/` | 키보드 비행 기록, PID 오차 로그 |
 | `docs/team1_improvements.md` | 개선 검토와 참고 논문 |
